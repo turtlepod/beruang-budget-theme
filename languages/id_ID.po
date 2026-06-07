@@ -2,8 +2,8 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Beruang SaaS 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/beruang-saas\n"
+"Project-Id-Version: Beruang Theme 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/beruang-theme\n"
 "Last-Translator: David Chandra Purnama <turtlepod.xyz@gmail.com>\n"
 "Language-Team: Indonesian\n"
 "Language: id_ID\n"
@@ -14,13 +14,13 @@ msgstr ""
 "POT-Creation-Date: 2026-03-23T17:55:08+00:00\n"
 "PO-Revision-Date: 2026-03-24T00:00:00+00:00\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: beruang-saas\n"
+"X-Domain: beruang-theme\n"
 
 #. Theme Name of the theme
 #. Template Name of the theme
 #: style.css
-msgid "Beruang SaaS"
-msgstr "Beruang SaaS"
+msgid "Beruang Theme"
+msgstr "Beruang Theme"
 
 #. Theme URI of the theme
 #: style.css
@@ -30,7 +30,7 @@ msgstr "https://beruang.web.id/"
 #. Description of the theme
 #: style.css
 msgid "Bare-bone SaaS theme for Beruang Budget."
-msgstr "Tema SaaS minimalis untuk Beruang Budget."
+msgstr "Tema minimalis untuk Beruang Budget."
 
 #. Author of the theme
 #: style.css
