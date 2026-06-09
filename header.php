@@ -42,7 +42,13 @@ if ( function_exists( '\\Beruang\\get_theme_account_page_url' ) ) {
 		<?php if ( ! empty( $drawer_content ) ) : ?>
 			<?php echo wp_kses_post( do_shortcode( shortcode_unautop( wpautop( $drawer_content ) ) ) ); ?>
 		<?php else : ?>
-			<p><?php esc_html_e( 'No drawer content set yet. Configure it in Beruang > Theme Settings.', 'beruang-theme' ); ?></p>
+			<div class="drawer-default">
+				<h2><?php esc_html_e( 'Beruang Budget', 'beruang-theme' ); ?></h2>
+				<p><?php esc_html_e( 'Track money, transactions, and budgets. Per-user data with shortcodes and admin pages.', 'beruang-theme' ); ?></p>
+				<?php if ( shortcode_exists( 'beruang_install_button' ) ) : ?>
+					<?php echo do_shortcode( '[beruang_install_button]' ); ?>
+				<?php endif; ?>
+			</div>
 		<?php endif; ?>
 	</div>
 </aside>

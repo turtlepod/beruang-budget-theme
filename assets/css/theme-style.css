@@ -498,4 +498,26 @@ body.admin-bar .beruang-tab-panel {
 	text-decoration: underline;
 }
 
+/* ── Login prompt ─────────────────────────────────── */
+.beruang-login-prompt {
+	max-width: 500px;
+	margin: 3rem auto;
+	padding: 2rem;
+	text-align: center;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius);
+}
 
+.beruang-login-prompt h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1.35rem;
+	color: var(--color-text);
+}
+
+.beruang-login-prompt p {
+	margin: 0 0 1.5rem;
+	color: var(--color-text-alt);
+	font-size: 1rem;
+	line-height: 1.6;
+}

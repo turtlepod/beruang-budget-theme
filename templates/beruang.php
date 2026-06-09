@@ -113,10 +113,22 @@ if ( is_user_logged_in() ) {
 		</script>
 	<?php else : ?>
 		<?php
+		$has_content = false;
 		while ( have_posts() ) :
 			the_post();
-			the_content();
+			$content = get_the_content();
+			if ( ! empty( trim( wp_strip_all_tags( $content ) ) ) ) {
+				$has_content = true;
+				the_content();
+			}
 		endwhile;
+
+		if ( ! $has_content ) :
+				$heading   = __( 'Beruang Budget', 'beruang-theme' );
+				$desc      = __( 'Track your money, transactions, and budgets. Please log in to get started.', 'beruang-theme' );
+				$login_url = wp_login_url( get_permalink() );
+				include get_template_directory() . '/templates/partials/login-prompt.php';
+			endif;
 		?>
 	<?php endif; ?>
 </main>

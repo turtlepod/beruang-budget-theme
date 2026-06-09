@@ -444,7 +444,16 @@ if ( $has_export ) {
 		<?php
 		while ( have_posts() ) :
 			the_post();
-			the_content();
+			$raw_content = get_the_content();
+			$has_content = ! empty( trim( wp_strip_all_tags( $raw_content, true ) ) );
+			if ( $has_content ) :
+				the_content();
+			else :
+				$heading   = __( 'Account Settings', 'beruang-theme' );
+				$desc      = __( 'Manage your profile, currency preferences, and export your data. Please log in to continue.', 'beruang-theme' );
+				$login_url = wp_login_url( get_permalink() );
+				include get_template_directory() . '/templates/partials/login-prompt.php';
+			endif;
 		endwhile;
 		?>
 	<?php endif; ?>
