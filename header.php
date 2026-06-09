@@ -55,17 +55,11 @@ $account_url    = beruang_theme_get_account_page_url();
 			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="site-logo-icon" width="50" height="50" />
 		</a>
 
-		<?php if ( is_user_logged_in() ) : ?>
+		<?php if ( is_user_logged_in() && ! empty( $account_url ) ) : ?>
 			<div class="site-profile">
-				<?php if ( ! empty( $account_url ) ) : ?>
-					<a class="site-profile-avatar" href="<?php echo esc_url( $account_url ); ?>" aria-label="<?php esc_attr_e( 'Account page', 'beruang-theme' ); ?>">
-						<?php beruang_theme_icon( 'profile', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
-					</a>
-				<?php else : ?>
-					<div class="site-profile-avatar" aria-hidden="true">
-						<?php beruang_theme_icon( 'profile', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
-					</div>
-				<?php endif; ?>
+				<a class="site-profile-avatar" href="<?php echo esc_url( $account_url ); ?>" aria-label="<?php esc_attr_e( 'Account page', 'beruang-theme' ); ?>">
+					<?php beruang_theme_icon( 'profile', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
+				</a>
 			</div>
 		<?php endif; ?>
 	</div>
