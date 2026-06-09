@@ -4,6 +4,7 @@ vendor/
 
 # Build output
 dist/
+*.zip
 
 # OS
 .DS_Store

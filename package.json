@@ -24,7 +24,8 @@
     "lint-fix": "npm run lint-fix-js && npm run lint-fix-css",
     "lint-fix-js": "eslint --fix \"assets/js/*.js\"",
     "lint-fix-css": "stylelint --fix \"assets/css/**/*.css\"",
-    "clean-dist": "rm -rf ./dist"
+    "clean-dist": "rm -rf ./dist",
+    "zip": "npm run build && composer run test && version=$(node -p \"require('./package.json').version\") && cd .. && zip -r /tmp/beruang-theme.$version.zip BeruangTheme -x '*/.?*' -x '*node_modules*' -x '*/vendor/*' && mv /tmp/beruang-theme.$version.zip BeruangTheme/ && echo 'Created BeruangTheme/beruang-theme.'$version'.zip'"
   },
   "10up-toolkit": {
     "entry": {
