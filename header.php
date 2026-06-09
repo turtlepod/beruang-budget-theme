@@ -22,16 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="site-drawer-overlay" id="site-drawer-overlay" aria-hidden="true"></div>
 
 <?php
-$drawer_content = '';
-$account_url    = '';
-
-if ( function_exists( '\\Beruang\\get_theme_drawer_content' ) ) {
-	$drawer_content = \Beruang\get_theme_drawer_content();
-}
-
-if ( function_exists( '\\Beruang\\get_theme_account_page_url' ) ) {
-	$account_url = \Beruang\get_theme_account_page_url();
-}
+$drawer_content = beruang_theme_get_drawer_content();
+$account_url    = beruang_theme_get_account_page_url();
 ?>
 
 <aside class="site-drawer" id="site-drawer" aria-label="<?php esc_attr_e( 'Main menu', 'beruang-theme' ); ?>" aria-hidden="true">
@@ -60,7 +52,7 @@ if ( function_exists( '\\Beruang\\get_theme_account_page_url' ) ) {
 		</button>
 
 		<a class="site-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="site-logo-icon" width="28" height="28" />
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="site-logo-icon" width="50" height="50" />
 		</a>
 
 		<?php if ( is_user_logged_in() ) : ?>

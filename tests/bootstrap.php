@@ -69,6 +69,12 @@ if ( ! function_exists( '__' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_template_directory' ) ) {
+	function get_template_directory() {
+		return dirname( __DIR__ );
+	}
+}
+
 // ---------------------------------------------------------------------------
 // Load theme source files under test.
 // ---------------------------------------------------------------------------

@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Theme settings (Appearance → Theme Settings).
+require_once get_template_directory() . '/includes/theme-settings.php';
+
 add_action( 'after_setup_theme', 'beruang_theme_setup' );
 add_action( 'init', 'beruang_theme_load_textdomain' );
 
