@@ -54,7 +54,7 @@ $account_url    = get_account_page_url();
 		</button>
 
 		<a class="site-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="site-logo-icon" width="50" height="50" />
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.png' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" class="site-logo-icon" width="50" height="50" />
 		</a>
 
 		<?php if ( ! empty( $account_url ) ) : ?>

@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
-$beruang_db     = get_beruang_db_class();
+$beruang_db     = is_user_logged_in() ? get_beruang_db_class() : '';
 
 // Handle CSV export before any HTML output.
 if ( is_user_logged_in() && ! empty( $beruang_db ) && 'POST' === $request_method && isset( $_POST['beruang_user_export_csv'] ) ) {
@@ -84,10 +84,9 @@ if ( is_user_logged_in() && ! empty( $beruang_db ) && 'POST' === $request_method
 	}
 }
 
-$messages        = array();
-$errors          = array();
-$budget_messages = array();
-$budget_errors   = array();
+$messages      = array();
+$errors        = array();
+$budget_errors = array();
 
 if ( is_user_logged_in() && 'POST' === $request_method ) {
 	$current_user = wp_get_current_user();
@@ -341,14 +340,6 @@ if ( $has_export ) {
 					<?php if ( ! empty( $budget_errors ) ) : ?>
 						<div class="account-alert account-alert-error" role="alert">
 							<?php foreach ( $budget_errors as $msg ) : ?>
-								<p><?php echo esc_html( $msg ); ?></p>
-							<?php endforeach; ?>
-						</div>
-					<?php endif; ?>
-
-					<?php if ( ! empty( $budget_messages ) ) : ?>
-						<div class="account-alert account-alert-success" role="status">
-							<?php foreach ( $budget_messages as $msg ) : ?>
 								<p><?php echo esc_html( $msg ); ?></p>
 							<?php endforeach; ?>
 						</div>

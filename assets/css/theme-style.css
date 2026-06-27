@@ -367,6 +367,7 @@ body.admin-bar .beruang-tab-panel {
 	align-items: flex-start;
 	gap: 16px;
 	width: 100%;
+	will-change: transform;
 }
 
 .beruang-tab-panel {
@@ -614,3 +615,13 @@ body.admin-bar .beruang-tab-panel {
 	}
 }
 
+/* ── Reduced motion ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+	.site-drawer,
+	.site-drawer-overlay,
+	.beruang-tabs-content,
+	.beruang-tabs-strip,
+	.beruang-tab-indicator {
+		transition: none !important;
+	}
+}

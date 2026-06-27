@@ -1,6 +1,31 @@
 /* Beruang Theme – theme scripts */
 
 ( function () {
+	// F-11: detect reduced-motion preference once and share across all animation paths.
+	const reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+	// F-5: in-page status notice used instead of window.alert().
+	function showInstallNotice( trigger, message ) {
+		let notice = trigger.parentNode && trigger.parentNode.querySelector( '.beruang-install-notice' );
+		if ( ! notice ) {
+			notice = document.createElement( 'p' );
+			notice.className = 'beruang-install-notice';
+			notice.setAttribute( 'role', 'status' );
+			notice.setAttribute( 'aria-live', 'polite' );
+			notice.style.cssText = 'margin:8px 0 0;font-size:.875rem;color:var(--bbt-text-muted,rgba(255,255,255,.6))';
+			if ( trigger.parentNode ) {
+				trigger.parentNode.insertBefore( notice, trigger.nextSibling );
+			} else {
+				document.body.appendChild( notice );
+			}
+		}
+		notice.textContent = message;
+		clearTimeout( notice._clearTimer );
+		notice._clearTimer = setTimeout( function () {
+			notice.textContent = '';
+		}, 7000 );
+	}
+
 	function initPwaInstallTrigger() {
 		const triggers = Array.from( document.querySelectorAll( '.beruang-install-app-btn,[data-beruang-install-app]' ) );
 
@@ -48,7 +73,8 @@
 			trigger.addEventListener( 'click', function ( event ) {
 				if ( ! deferredPrompt ) {
 					event.preventDefault();
-					window.alert( 'Install prompt is not available here. On your browser, open menu ( ... ) > Apps > Install this site as an app.' );
+					// F-5: replaced window.alert() with an accessible in-page notice.
+					showInstallNotice( trigger, 'To install, use your browser menu → Apps → Install this site as an app.' );
 					return;
 				}
 
@@ -104,6 +130,8 @@
 			return ( swipeContainer ? swipeContainer.getBoundingClientRect().width : 0 ) + gap;
 		}
 
+		// F-2 + F-4: fixed CSS variable name (--bbt-transition) and switched from
+		// margin-left to transform so sliding runs on the compositor thread.
 		function slideStrip( tabId, instant = false ) {
 			if ( ! strip ) return;
 			const idx = tabOrder.indexOf( tabId );
@@ -111,9 +139,9 @@
 			if ( ! stripReady || instant ) {
 				strip.style.transition = 'none';
 			} else {
-				strip.style.transition = 'margin-left var(--theme-transition)';
+				strip.style.transition = 'transform var(--bbt-transition)';
 			}
-			strip.style.marginLeft = ( -idx * panelW ) + 'px';
+			strip.style.transform = 'translateX(' + ( -idx * panelW ) + 'px)';
 			if ( ! stripReady ) {
 				strip.getBoundingClientRect();
 				stripReady = true;
@@ -163,9 +191,10 @@
 			} );
 
 			document.dispatchEvent( new CustomEvent( 'beruang-tab-activated', { detail: { tab: tabId } } ) );
-			positionIndicator( tabId );
+			// F-11: pass reduceMotion as instant=true to skip transitions for motion-sensitive users.
+			positionIndicator( tabId, reduceMotion );
 			updateContentHeight( tabId, true );
-			slideStrip( tabId );
+			slideStrip( tabId, reduceMotion );
 
 			if ( window.location.hash.slice( 1 ) !== tabId ) {
 				history.replaceState( null, '', '#' + tabId );
@@ -249,7 +278,8 @@
 				const basePx = -activeIndexAtStart * panelW;
 				const min = -( tabOrder.length - 1 ) * panelW;
 				const clamped = Math.max( min, Math.min( 0, basePx + dx ) );
-				if ( strip ) strip.style.marginLeft = clamped + 'px';
+				// F-4: use transform instead of margin-left to avoid layout reflow.
+				if ( strip ) strip.style.transform = 'translateX(' + clamped + 'px)';
 			}, { passive: false } );
 
 			swipeContainer.addEventListener( 'touchend', function ( event ) {
@@ -269,8 +299,8 @@
 					activateTab( tabOrder[ nextIndex ] );
 				} else {
 					if ( strip ) {
-						strip.style.transition = 'margin-left var(--theme-transition)';
-						strip.style.marginLeft = ( -activeIndexAtStart * getPanelWidth() ) + 'px';
+						strip.style.transition = 'transform var(--bbt-transition)';
+						strip.style.transform = 'translateX(' + ( -activeIndexAtStart * getPanelWidth() ) + 'px)';
 					}
 				}
 			}, { passive: true } );
@@ -280,13 +310,18 @@
 		const initialHash = window.location.hash ? window.location.hash.slice( 1 ) : '';
 		activateTab( tabOrder.includes( initialHash ) ? initialHash : tabOrder[ 0 ] );
 
+		// F-13: debounce resize to avoid firing on every pixel during virtual-keyboard show/hide.
+		let resizeTimer;
 		window.addEventListener( 'resize', function () {
-			const active = tabs.find( ( t ) => t.classList.contains( 'is-active' ) );
-			if ( active ) {
-				positionIndicator( active.dataset.tab, true );
-				slideStrip( active.dataset.tab, true );
-				updateContentHeight( active.dataset.tab, true );
-			}
+			clearTimeout( resizeTimer );
+			resizeTimer = setTimeout( function () {
+				const active = tabs.find( ( t ) => t.classList.contains( 'is-active' ) );
+				if ( active ) {
+					positionIndicator( active.dataset.tab, true );
+					slideStrip( active.dataset.tab, true );
+					updateContentHeight( active.dataset.tab, true );
+				}
+			}, 100 );
 		} );
 	}
 
