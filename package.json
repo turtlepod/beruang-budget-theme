@@ -1,5 +1,5 @@
 {
-  "name": "beruang-theme",
+  "name": "beruang-budget-theme",
   "version": "0.1.0",
   "private": true,
   "description": "Mobile-first WordPress theme for Beruang Budget.",
@@ -24,8 +24,10 @@
     "lint-fix": "npm run lint-fix-js && npm run lint-fix-css",
     "lint-fix-js": "eslint --fix \"assets/js/*.js\"",
     "lint-fix-css": "stylelint --fix \"assets/css/**/*.css\"",
+    "make-pot": "wp i18n make-pot . languages/beruang-budget-theme.pot --domain=beruang-budget-theme",
+    "make-mo": "wp i18n make-mo languages languages",
     "clean-dist": "rm -rf ./dist",
-    "zip": "npm run build && composer run test && version=$(node -p \"require('./package.json').version\") && theme_dir=$(basename \"$PWD\") && cd .. && zip -r /tmp/beruang-theme.$version.zip \"$theme_dir\" -x '*/.?*' -x '*node_modules*' -x '*/vendor/*' && mv /tmp/beruang-theme.$version.zip \"$theme_dir\"/ && echo 'Created '\"$theme_dir\"'/beruang-theme.'$version'.zip'"
+    "zip": "npm run build && composer run test && pkg=$(node -p \"require('./package.json').name\") && version=$(node -p \"require('./package.json').version\") && theme_dir=$(basename \"$PWD\") && cd .. && zip -r /tmp/$pkg.$version.zip \"$theme_dir\" -x '*/.?*' -x '*node_modules*' -x '*/vendor/*' && mv /tmp/$pkg.$version.zip \"$theme_dir\"/ && echo 'Created '\"$theme_dir\"'/'$pkg'.'$version'.zip'"
   },
   "10up-toolkit": {
     "entry": {

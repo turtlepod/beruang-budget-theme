@@ -2,8 +2,10 @@
 /**
  * Header template.
  *
- * @package BeruangTheme
+ * @package BeruangBudgetTheme
  */
+
+namespace BeruangBudgetTheme;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -22,21 +24,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="site-drawer-overlay" id="site-drawer-overlay" aria-hidden="true"></div>
 
 <?php
-$drawer_content = beruang_theme_get_drawer_content();
-$account_url    = beruang_theme_get_account_page_url();
+$drawer_content = get_drawer_content();
+$account_url    = get_account_page_url();
 ?>
 
-<aside class="site-drawer" id="site-drawer" aria-label="<?php esc_attr_e( 'Main menu', 'beruang-theme' ); ?>" aria-hidden="true" aria-modal="true" role="dialog" tabindex="-1">
-	<button class="site-drawer-close" id="site-drawer-close" aria-label="<?php esc_attr_e( 'Close menu', 'beruang-theme' ); ?>">
-		<?php beruang_theme_icon( 'close', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
+<aside class="site-drawer" id="site-drawer" aria-label="<?php esc_attr_e( 'Main menu', 'beruang-budget-theme' ); ?>" aria-hidden="true" aria-modal="true" role="dialog" tabindex="-1">
+	<button class="site-drawer-close" id="site-drawer-close" aria-label="<?php esc_attr_e( 'Close menu', 'beruang-budget-theme' ); ?>">
+		<?php icon( 'close', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
 	</button>
 	<div class="site-drawer-content">
 		<?php if ( ! empty( $drawer_content ) ) : ?>
 			<?php echo wp_kses_post( do_shortcode( shortcode_unautop( wpautop( $drawer_content ) ) ) ); ?>
 		<?php else : ?>
 			<div class="drawer-default">
-				<h2><?php esc_html_e( 'Beruang Budget', 'beruang-theme' ); ?></h2>
-				<p><?php esc_html_e( 'Track money, transactions, and budgets. Per-user data with shortcodes and admin pages.', 'beruang-theme' ); ?></p>
+				<h2><?php esc_html_e( 'Beruang Budget', 'beruang-budget-theme' ); ?></h2>
+				<p><?php esc_html_e( 'Track money, transactions, and budgets. Per-user data with shortcodes and admin pages.', 'beruang-budget-theme' ); ?></p>
 				<?php if ( shortcode_exists( 'beruang_install_button' ) ) : ?>
 					<?php echo do_shortcode( '[beruang_install_button]' ); ?>
 				<?php endif; ?>
@@ -47,18 +49,18 @@ $account_url    = beruang_theme_get_account_page_url();
 
 <header class="site-header">
 	<div class="site-header-inner">
-		<button class="site-hamburger" id="site-hamburger" aria-label="<?php esc_attr_e( 'Open menu', 'beruang-theme' ); ?>" aria-expanded="false" aria-controls="site-drawer">
-			<?php beruang_theme_icon( 'hamburger', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
+		<button class="site-hamburger" id="site-hamburger" aria-label="<?php esc_attr_e( 'Open menu', 'beruang-budget-theme' ); ?>" aria-expanded="false" aria-controls="site-drawer">
+			<?php icon( 'hamburger', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
 		</button>
 
 		<a class="site-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="site-logo-icon" width="50" height="50" />
 		</a>
 
-		<?php if ( is_user_logged_in() && ! empty( $account_url ) ) : ?>
+		<?php if ( ! empty( $account_url ) ) : ?>
 			<div class="site-profile">
-				<a class="site-profile-avatar" href="<?php echo esc_url( $account_url ); ?>" aria-label="<?php esc_attr_e( 'Account page', 'beruang-theme' ); ?>">
-					<?php beruang_theme_icon( 'profile', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
+				<a class="site-profile-avatar" href="<?php echo esc_url( $account_url ); ?>" aria-label="<?php esc_attr_e( 'Account page', 'beruang-budget-theme' ); ?>">
+					<?php icon( 'profile', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
 				</a>
 			</div>
 		<?php endif; ?>

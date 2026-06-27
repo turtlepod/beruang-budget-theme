@@ -1,8 +1,8 @@
 <?php
 /**
- * PHPUnit bootstrap for BeruangTheme unit tests.
+ * PHPUnit bootstrap for BeruangBudgetTheme unit tests.
  *
- * @package BeruangTheme
+ * @package BeruangBudgetTheme
  */
 
 // WordPress constants required before loading theme files.

@@ -2,7 +2,7 @@
 /**
  * Footer template.
  *
- * @package BeruangTheme
+ * @package BeruangBudgetTheme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

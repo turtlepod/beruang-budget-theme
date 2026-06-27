@@ -2,22 +2,22 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Beruang Theme 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/beruang-theme\n"
+"Project-Id-Version: Beruang Budget Theme 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/beruang-budget-theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-23T17:55:08+00:00\n"
+"POT-Creation-Date: 2026-06-27T17:22:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: beruang-theme\n"
+"X-Domain: beruang-budget-theme\n"
 
 #. Theme Name of the theme
 #. Template Name of the theme
 #: style.css
-msgid "Beruang Theme"
+msgid "Beruang Budget Theme"
 msgstr ""
 
 #. Theme URI of the theme
@@ -27,7 +27,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "Bare-bone SaaS theme for Beruang Budget."
+msgid "Mobile-first WordPress theme for Beruang Budget."
 msgstr ""
 
 #. Author of the theme
@@ -40,53 +40,84 @@ msgstr ""
 msgid "https://turtlepod.xyz/"
 msgstr ""
 
-#: functions.php:86
+#: functions.php:139
 msgid "Very weak"
 msgstr ""
 
-#: functions.php:87
+#: functions.php:140
 msgid "Weak"
 msgstr ""
 
-#: functions.php:88
+#: functions.php:141
 msgid "Medium"
 msgstr ""
 
-#: functions.php:89
+#: functions.php:142
 msgid "Strong"
 msgstr ""
 
-#: functions.php:90
+#: functions.php:143
 msgid "Very strong"
 msgstr ""
 
-#: functions.php:113
+#: functions.php:166
 msgid "Hide password"
 msgstr ""
 
-#: functions.php:113
-#: templates/account.php:279
+#: functions.php:166
+#: templates/account.php:311
 msgid "Show password"
 msgstr ""
 
-#: header.php:37
+#: header.php:31
 msgid "Main menu"
 msgstr ""
 
-#: header.php:38
+#: header.php:32
 msgid "Close menu"
 msgstr ""
 
-#: header.php:45
-msgid "No drawer content set yet. Configure it in Beruang > Theme Settings."
+#: header.php:40
+#: templates/beruang.php:103
+msgid "Beruang Budget"
+msgstr ""
+
+#: header.php:41
+msgid "Track money, transactions, and budgets. Per-user data with shortcodes and admin pages."
 msgstr ""
 
 #: header.php:52
 msgid "Open menu"
 msgstr ""
 
-#: header.php:66
+#: header.php:62
 msgid "Account page"
+msgstr ""
+
+#: includes/theme-settings.php:29
+#: includes/theme-settings.php:30
+#: includes/theme-settings.php:191
+msgid "Theme Settings"
+msgstr ""
+
+#: includes/theme-settings.php:60
+msgid "Drawer Content"
+msgstr ""
+
+#: includes/theme-settings.php:68
+msgid "Account Page"
+msgstr ""
+
+#: includes/theme-settings.php:76
+msgid "Disable Admin-Bar"
+msgstr ""
+
+#: includes/theme-settings.php:142
+msgid "Select a page"
+msgstr ""
+
+#: includes/theme-settings.php:177
+msgid "Hide the WordPress admin bar on front-end"
 msgstr ""
 
 #: index.php:33
@@ -94,134 +125,136 @@ msgid "Nothing found."
 msgstr ""
 
 #. Template Name of the theme
-#: templates/account.php:161
+#: templates/account.php:188
 msgid "Account"
 msgstr ""
 
-#: templates/account.php:18
+#: templates/account.php:21
 msgid "Security check failed."
 msgstr ""
 
-#: templates/account.php:80
-#: templates/account.php:135
+#: templates/account.php:60
+msgid "No Wallet"
+msgstr ""
+
+#: templates/account.php:99
+#: templates/account.php:159
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: templates/account.php:89
+#: templates/account.php:108
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: templates/account.php:93
+#: templates/account.php:112
 msgid "That email is already used by another account."
 msgstr ""
 
-#: templates/account.php:102
+#: templates/account.php:121
 msgid "Password must be at least 8 characters."
 msgstr ""
 
-#: templates/account.php:124
-msgid "Account updated successfully."
-msgstr ""
-
-#: templates/account.php:127
+#: templates/account.php:151
 msgid "No changes were made."
 msgstr ""
 
-#: templates/account.php:151
-msgid "Budget settings updated."
-msgstr ""
-
-#: templates/account.php:165
+#: templates/account.php:192
 #: templates/beruang.php:31
 msgid "Budget"
 msgstr ""
 
-#: templates/account.php:171
+#: templates/account.php:198
 msgid "Export"
 msgstr ""
 
-#: templates/account.php:177
+#: templates/account.php:204
 msgid "Account sections"
 msgstr ""
 
-#: templates/account.php:178
+#: templates/account.php:205
 msgid "Account tabs"
 msgstr ""
 
-#: templates/account.php:253
+#: templates/account.php:285
 msgid "Email Address"
 msgstr ""
 
-#: templates/account.php:259
+#: templates/account.php:291
 msgid "Language"
 msgstr ""
 
-#: templates/account.php:276
+#: templates/account.php:308
 msgid "New Password"
 msgstr ""
 
-#: templates/account.php:278
+#: templates/account.php:310
 msgid "Leave blank to keep current password"
 msgstr ""
 
-#: templates/account.php:288
+#: templates/account.php:320
 msgid "Save Changes"
 msgstr ""
 
-#: templates/account.php:292
+#: templates/account.php:324
 msgid "Log out"
 msgstr ""
 
-#: templates/account.php:307
+#: templates/account.php:339
 msgid "Override the site-wide display settings for your account. Leave a field blank to use the site default."
 msgstr ""
 
-#: templates/account.php:327
+#: templates/account.php:359
 msgid "Currency"
 msgstr ""
 
-#. translators: %s: site default currency code.
-#. translators: %s: site default decimal separator character.
-#. translators: %s: site default thousands separator character.
-#: templates/account.php:332
-#: templates/account.php:343
-#: templates/account.php:354
+#. translators: %s: site default value.
+#: templates/account.php:364
+#: templates/account.php:375
+#: templates/account.php:386
 #, php-format
 msgid "Site default: %s"
 msgstr ""
 
-#: templates/account.php:338
+#: templates/account.php:370
 msgid "Decimal Separator"
 msgstr ""
 
-#: templates/account.php:349
+#: templates/account.php:381
 msgid "Thousand Separator"
 msgstr ""
 
-#: templates/account.php:360
+#: templates/account.php:392
 msgid "Decimal Places"
 msgstr ""
 
 #. translators: %d: site default decimal places count.
-#: templates/account.php:365
+#: templates/account.php:397
 #, php-format
 msgid "Site default (%d)"
 msgstr ""
 
-#: templates/account.php:368
+#: templates/account.php:400
 msgid "None (integers only)"
 msgstr ""
 
-#: templates/account.php:377
+#: templates/account.php:409
 msgid "Save Budget Settings"
 msgstr ""
 
-#: templates/account.php:393
+#: templates/account.php:425
 msgid "Download all your transactions as a CSV file."
 msgstr ""
 
-#: templates/account.php:396
+#: templates/account.php:428
 msgid "Export Transactions as CSV"
+msgstr ""
+
+#: templates/account.php:446
+msgid "Account Settings"
+msgstr ""
+
+#: templates/account.php:447
+msgid "Manage your profile, currency preferences, and export your data. Please log in to continue."
 msgstr ""
 
 #: templates/beruang.php:21
@@ -246,4 +279,12 @@ msgstr ""
 
 #: templates/beruang.php:50
 msgid "Beruang tabs"
+msgstr ""
+
+#: templates/beruang.php:104
+msgid "Track your money, transactions, and budgets. Please log in to get started."
+msgstr ""
+
+#: templates/partials/login-prompt.php:41
+msgid "Log In"
 msgstr ""

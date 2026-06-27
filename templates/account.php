@@ -3,20 +3,22 @@
  * Template Name: Account
  * Template Post Type: page
  *
- * @package BeruangTheme
+ * @package BeruangBudgetTheme
  */
+
+namespace BeruangBudgetTheme;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 $request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
-$beruang_db     = beruang_theme_get_beruang_db_class();
+$beruang_db     = get_beruang_db_class();
 
 // Handle CSV export before any HTML output.
 if ( is_user_logged_in() && ! empty( $beruang_db ) && 'POST' === $request_method && isset( $_POST['beruang_user_export_csv'] ) ) {
 	if ( ! isset( $_POST['beruang_export_csv_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['beruang_export_csv_nonce'] ) ), 'beruang_user_export_csv' ) ) {
-		wp_die( esc_html__( 'Security check failed.', 'beruang-theme' ) );
+		wp_die( esc_html__( 'Security check failed.', 'beruang-budget-theme' ) );
 	}
 	$csv_user_id = get_current_user_id();
 	if ( $csv_user_id ) {
@@ -55,21 +57,21 @@ if ( is_user_logged_in() && ! empty( $beruang_db ) && 'POST' === $request_method
 				$cat_id      = isset( $row['category_id'] ) ? (int) $row['category_id'] : 0;
 				$cat_name    = $cat_id && isset( $cat_names[ $cat_id ] ) ? $cat_names[ $cat_id ] : '';
 				$wallet_id   = isset( $row['wallet_id'] ) ? (int) $row['wallet_id'] : 0;
-				$wallet_name = $wallet_id && isset( $wallet_names[ $wallet_id ] ) ? $wallet_names[ $wallet_id ] : __( 'No Wallet', 'beruang-theme' );
+				$wallet_name = $wallet_id && isset( $wallet_names[ $wallet_id ] ) ? $wallet_names[ $wallet_id ] : __( 'No Wallet', 'beruang-budget-theme' );
 				fputcsv(
 					$output,
 					array(
-						beruang_theme_sanitize_csv_cell( $row['id'] ?? '' ),
-						beruang_theme_sanitize_csv_cell( $row['date'] ?? '' ),
-						beruang_theme_sanitize_csv_cell( $row['time'] ?? '' ),
-						beruang_theme_sanitize_csv_cell( $row['description'] ?? '' ),
-						beruang_theme_sanitize_csv_cell( $row['note'] ?? '' ),
-						beruang_theme_sanitize_csv_cell( $row['wallet_id'] ?? '' ),
-						beruang_theme_sanitize_csv_cell( $wallet_name ),
-						beruang_theme_sanitize_csv_cell( $row['category_id'] ?? '' ),
-						beruang_theme_sanitize_csv_cell( $cat_name ),
-						beruang_theme_sanitize_csv_cell( $row['amount'] ?? '' ),
-						beruang_theme_sanitize_csv_cell( $row['type'] ?? '' ),
+						sanitize_csv_cell( $row['id'] ?? '' ),
+						sanitize_csv_cell( $row['date'] ?? '' ),
+						sanitize_csv_cell( $row['time'] ?? '' ),
+						sanitize_csv_cell( $row['description'] ?? '' ),
+						sanitize_csv_cell( $row['note'] ?? '' ),
+						sanitize_csv_cell( $row['wallet_id'] ?? '' ),
+						sanitize_csv_cell( $wallet_name ),
+						sanitize_csv_cell( $row['category_id'] ?? '' ),
+						sanitize_csv_cell( $cat_name ),
+						sanitize_csv_cell( $row['amount'] ?? '' ),
+						sanitize_csv_cell( $row['type'] ?? '' ),
 					)
 				);
 			}
@@ -94,7 +96,7 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 	// Account form (email, password, language).
 	if ( isset( $_POST['beruang_account_nonce'] ) ) {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['beruang_account_nonce'] ) ), 'beruang_account_update' ) ) {
-			$errors[] = __( 'Security check failed. Please try again.', 'beruang-theme' );
+			$errors[] = __( 'Security check failed. Please try again.', 'beruang-budget-theme' );
 		} else {
 			$new_email    = isset( $_POST['account_email'] ) ? sanitize_email( wp_unslash( $_POST['account_email'] ) ) : '';
 			$new_password = isset( $_POST['account_password'] ) ? (string) wp_unslash( $_POST['account_password'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -103,11 +105,11 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 			$has_changes  = false;
 
 			if ( empty( $new_email ) || ! is_email( $new_email ) ) {
-				$errors[] = __( 'Please enter a valid email address.', 'beruang-theme' );
+				$errors[] = __( 'Please enter a valid email address.', 'beruang-budget-theme' );
 			} elseif ( $new_email !== $current_user->user_email ) {
 				$exists = email_exists( $new_email );
 				if ( $exists && (int) $exists !== $user_id ) {
-					$errors[] = __( 'That email is already used by another account.', 'beruang-theme' );
+					$errors[] = __( 'That email is already used by another account.', 'beruang-budget-theme' );
 				} else {
 					$userdata['user_email'] = $new_email;
 					$has_changes            = true;
@@ -116,7 +118,7 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 
 			if ( '' !== $new_password ) {
 				if ( strlen( $new_password ) < 8 ) {
-					$errors[] = __( 'Password must be at least 8 characters.', 'beruang-theme' );
+					$errors[] = __( 'Password must be at least 8 characters.', 'beruang-budget-theme' );
 				} else {
 					$userdata['user_pass'] = $new_password;
 					$has_changes           = true;
@@ -146,7 +148,7 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 					exit;
 				}
 			} elseif ( ! $has_changes && empty( $errors ) ) {
-				$messages[] = __( 'No changes were made.', 'beruang-theme' );
+				$messages[] = __( 'No changes were made.', 'beruang-budget-theme' );
 			}
 		}
 	}
@@ -154,7 +156,7 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 	// Budget settings form.
 	if ( isset( $_POST['beruang_budget_nonce'] ) ) {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['beruang_budget_nonce'] ) ), 'beruang_budget_settings_update' ) ) {
-			$budget_errors[] = __( 'Security check failed. Please try again.', 'beruang-theme' );
+			$budget_errors[] = __( 'Security check failed. Please try again.', 'beruang-budget-theme' );
 		} else {
 			$bud_save_currency      = isset( $_POST['budget_currency'] ) ? sanitize_text_field( wp_unslash( $_POST['budget_currency'] ) ) : '';
 			$bud_save_decimal_sep   = isset( $_POST['budget_decimal_sep'] ) ? sanitize_text_field( wp_unslash( $_POST['budget_decimal_sep'] ) ) : '';
@@ -183,24 +185,24 @@ $has_export = ! empty( $beruang_db );
 $account_tabs = array(
 	array(
 		'id'    => 'profile',
-		'label' => __( 'Account', 'beruang-theme' ),
+		'label' => __( 'Account', 'beruang-budget-theme' ),
 	),
 	array(
 		'id'    => 'budget',
-		'label' => __( 'Budget', 'beruang-theme' ),
+		'label' => __( 'Budget', 'beruang-budget-theme' ),
 	),
 );
 if ( $has_export ) {
 	$account_tabs[] = array(
 		'id'    => 'export',
-		'label' => __( 'Export', 'beruang-theme' ),
+		'label' => __( 'Export', 'beruang-budget-theme' ),
 	);
 }
 ?>
 
 <?php if ( is_user_logged_in() ) : ?>
-	<nav class="site-nav beruang-tabs-nav" data-tabs-nav="account" aria-label="<?php esc_attr_e( 'Account sections', 'beruang-theme' ); ?>">
-		<ul role="tablist" aria-label="<?php esc_attr_e( 'Account tabs', 'beruang-theme' ); ?>">
+	<nav class="site-nav beruang-tabs-nav" data-tabs-nav="account" aria-label="<?php esc_attr_e( 'Account sections', 'beruang-budget-theme' ); ?>">
+		<ul role="tablist" aria-label="<?php esc_attr_e( 'Account tabs', 'beruang-budget-theme' ); ?>">
 			<?php foreach ( $account_tabs as $index => $tab ) : ?>
 				<li>
 					<button
@@ -280,13 +282,13 @@ if ( $has_export ) {
 
 					<form method="post" class="account-form">
 						<p class="account-field">
-							<label for="account-email"><?php esc_html_e( 'Email Address', 'beruang-theme' ); ?></label>
+							<label for="account-email"><?php esc_html_e( 'Email Address', 'beruang-budget-theme' ); ?></label>
 							<input type="email" id="account-email" name="account_email" value="<?php echo esc_attr( $current_user->user_email ); ?>" required>
 						</p>
 
 						<?php if ( ! empty( $languages ) ) : ?>
 						<p class="account-field">
-							<label for="account-locale"><?php esc_html_e( 'Language', 'beruang-theme' ); ?></label>
+							<label for="account-locale"><?php esc_html_e( 'Language', 'beruang-budget-theme' ); ?></label>
 							<?php
 							wp_dropdown_languages(
 								array(
@@ -303,10 +305,10 @@ if ( $has_export ) {
 						<?php endif; ?>
 
 						<p class="account-field">
-							<label for="account-password"><?php esc_html_e( 'New Password', 'beruang-theme' ); ?></label>
+							<label for="account-password"><?php esc_html_e( 'New Password', 'beruang-budget-theme' ); ?></label>
 							<span class="account-pw-wrap">
-								<input type="password" id="account-password" name="account_password" autocomplete="new-password" placeholder="<?php esc_attr_e( 'Leave blank to keep current password', 'beruang-theme' ); ?>">
-								<button type="button" id="account-pw-toggle" class="account-pw-toggle" aria-label="<?php esc_attr_e( 'Show password', 'beruang-theme' ); ?>" aria-pressed="false">
+								<input type="password" id="account-password" name="account_password" autocomplete="new-password" placeholder="<?php esc_attr_e( 'Leave blank to keep current password', 'beruang-budget-theme' ); ?>">
+								<button type="button" id="account-pw-toggle" class="account-pw-toggle" aria-label="<?php esc_attr_e( 'Show password', 'beruang-budget-theme' ); ?>" aria-pressed="false">
 									<svg id="account-pw-eye-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 									<svg id="account-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
 								</button>
@@ -315,11 +317,11 @@ if ( $has_export ) {
 						</p>
 
 						<?php wp_nonce_field( 'beruang_account_update', 'beruang_account_nonce' ); ?>
-						<button type="submit" class="account-submit"><?php esc_html_e( 'Save Changes', 'beruang-theme' ); ?></button>
+						<button type="submit" class="account-submit"><?php esc_html_e( 'Save Changes', 'beruang-budget-theme' ); ?></button>
 					</form>
 
 					<p class="account-logout-wrap">
-						<a class="account-logout" href="<?php echo esc_url( $logout_url ); ?>"><?php esc_html_e( 'Log out', 'beruang-theme' ); ?></a>
+						<a class="account-logout" href="<?php echo esc_url( $logout_url ); ?>"><?php esc_html_e( 'Log out', 'beruang-budget-theme' ); ?></a>
 					</p>
 				</div>
 				</section>
@@ -334,7 +336,7 @@ if ( $has_export ) {
 					aria-hidden="true"
 				>
 				<div class="account-panel-inner">
-					<p class="account-section-desc"><?php esc_html_e( 'Override the site-wide display settings for your account. Leave a field blank to use the site default.', 'beruang-theme' ); ?></p>
+					<p class="account-section-desc"><?php esc_html_e( 'Override the site-wide display settings for your account. Leave a field blank to use the site default.', 'beruang-budget-theme' ); ?></p>
 
 					<?php if ( ! empty( $budget_errors ) ) : ?>
 						<div class="account-alert account-alert-error" role="alert">
@@ -354,48 +356,48 @@ if ( $has_export ) {
 
 					<form method="post" class="account-form">
 						<p class="account-field">
-							<label for="budget-currency"><?php esc_html_e( 'Currency', 'beruang-theme' ); ?></label>
+							<label for="budget-currency"><?php esc_html_e( 'Currency', 'beruang-budget-theme' ); ?></label>
 							<input type="text" id="budget-currency" name="budget_currency" value="<?php echo esc_attr( $bud_currency ); ?>" placeholder="<?php echo esc_attr( $global_currency ); ?>">
 							<span class="account-field-hint">
 								<?php
-								// translators: %s: site default currency code.
-								printf( esc_html__( 'Site default: %s', 'beruang-theme' ), esc_html( $global_currency ) );
+								// translators: %s: site default value.
+								printf( esc_html__( 'Site default: %s', 'beruang-budget-theme' ), esc_html( $global_currency ) );
 								?>
 							</span>
 						</p>
 
 						<p class="account-field">
-							<label for="budget-decimal-sep"><?php esc_html_e( 'Decimal Separator', 'beruang-theme' ); ?></label>
+							<label for="budget-decimal-sep"><?php esc_html_e( 'Decimal Separator', 'beruang-budget-theme' ); ?></label>
 							<input type="text" id="budget-decimal-sep" name="budget_decimal_sep" value="<?php echo esc_attr( $bud_decimal_sep ); ?>" placeholder="<?php echo esc_attr( $global_decimal_sep ); ?>" maxlength="2">
 							<span class="account-field-hint">
 								<?php
-								// translators: %s: site default decimal separator character.
-								printf( esc_html__( 'Site default: %s', 'beruang-theme' ), esc_html( $global_decimal_sep ) );
+								// translators: %s: site default value.
+								printf( esc_html__( 'Site default: %s', 'beruang-budget-theme' ), esc_html( $global_decimal_sep ) );
 								?>
 							</span>
 						</p>
 
 						<p class="account-field">
-							<label for="budget-thousands-sep"><?php esc_html_e( 'Thousand Separator', 'beruang-theme' ); ?></label>
+							<label for="budget-thousands-sep"><?php esc_html_e( 'Thousand Separator', 'beruang-budget-theme' ); ?></label>
 							<input type="text" id="budget-thousands-sep" name="budget_thousands_sep" value="<?php echo esc_attr( $bud_thousands_sep ); ?>" placeholder="<?php echo esc_attr( $global_thousands_sep ); ?>" maxlength="2">
 							<span class="account-field-hint">
 								<?php
-								// translators: %s: site default thousands separator character.
-								printf( esc_html__( 'Site default: %s', 'beruang-theme' ), esc_html( $global_thousands_sep ) );
+								// translators: %s: site default value.
+								printf( esc_html__( 'Site default: %s', 'beruang-budget-theme' ), esc_html( $global_thousands_sep ) );
 								?>
 							</span>
 						</p>
 
 						<p class="account-field">
-							<label for="budget-decimal-places"><?php esc_html_e( 'Decimal Places', 'beruang-theme' ); ?></label>
+							<label for="budget-decimal-places"><?php esc_html_e( 'Decimal Places', 'beruang-budget-theme' ); ?></label>
 							<select id="budget-decimal-places" name="budget_decimal_places">
 								<option value="" <?php selected( $bud_decimal_places, '' ); ?>>
 									<?php
 									// translators: %d: site default decimal places count.
-									printf( esc_html__( 'Site default (%d)', 'beruang-theme' ), $global_decimal_places ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+									printf( esc_html__( 'Site default (%d)', 'beruang-budget-theme' ), $global_decimal_places ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									?>
 								</option>
-								<option value="0" <?php selected( $bud_decimal_places, '0' ); ?>><?php esc_html_e( 'None (integers only)', 'beruang-theme' ); ?></option>
+								<option value="0" <?php selected( $bud_decimal_places, '0' ); ?>><?php esc_html_e( 'None (integers only)', 'beruang-budget-theme' ); ?></option>
 								<option value="1" <?php selected( $bud_decimal_places, '1' ); ?>>1</option>
 								<option value="2" <?php selected( $bud_decimal_places, '2' ); ?>>2</option>
 								<option value="3" <?php selected( $bud_decimal_places, '3' ); ?>>3</option>
@@ -404,7 +406,7 @@ if ( $has_export ) {
 						</p>
 
 						<?php wp_nonce_field( 'beruang_budget_settings_update', 'beruang_budget_nonce' ); ?>
-						<button type="submit" class="account-submit"><?php esc_html_e( 'Save Budget Settings', 'beruang-theme' ); ?></button>
+						<button type="submit" class="account-submit"><?php esc_html_e( 'Save Budget Settings', 'beruang-budget-theme' ); ?></button>
 					</form>
 				</div>
 				</section>
@@ -420,10 +422,10 @@ if ( $has_export ) {
 					aria-hidden="true"
 				>
 				<div class="account-panel-inner">
-					<p class="account-section-desc"><?php esc_html_e( 'Download all your transactions as a CSV file.', 'beruang-theme' ); ?></p>
+					<p class="account-section-desc"><?php esc_html_e( 'Download all your transactions as a CSV file.', 'beruang-budget-theme' ); ?></p>
 					<form method="post">
 						<?php wp_nonce_field( 'beruang_user_export_csv', 'beruang_export_csv_nonce' ); ?>
-						<button type="submit" name="beruang_user_export_csv" value="1" class="account-submit"><?php esc_html_e( 'Export Transactions as CSV', 'beruang-theme' ); ?></button>
+						<button type="submit" name="beruang_user_export_csv" value="1" class="account-submit"><?php esc_html_e( 'Export Transactions as CSV', 'beruang-budget-theme' ); ?></button>
 					</form>
 				</div>
 				</section>
@@ -441,9 +443,11 @@ if ( $has_export ) {
 			if ( $has_content ) :
 				the_content();
 			else :
-				$heading   = __( 'Account Settings', 'beruang-theme' );
-				$desc      = __( 'Manage your profile, currency preferences, and export your data. Please log in to continue.', 'beruang-theme' );
-				$login_url = wp_login_url( get_permalink() );
+				$heading            = __( 'Account Settings', 'beruang-budget-theme' );
+				$desc               = __( 'Manage your profile, currency preferences, and export your data. Please log in to continue.', 'beruang-budget-theme' );
+				$login_url          = wp_login_url( get_permalink() );
+				$login_redirect_url = get_permalink();
+				$show_login_form    = true;
 				include get_template_directory() . '/templates/partials/login-prompt.php';
 			endif;
 		endwhile;

@@ -3,7 +3,8 @@
 	"rules": {
 		"selector-class-pattern": null,
 		"no-descending-specificity": null,
-		"property-no-vendor-prefix": null
+		"property-no-vendor-prefix": null,
+		"color-hex-length": "long"
 	},
 	"ignoreFiles": ["**/*.min.css", "**/dist/**"]
 }

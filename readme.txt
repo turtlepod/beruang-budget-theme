@@ -1,4 +1,4 @@
-=== Beruang SaaS ===
+=== Beruang Budget Theme ===
 Contributors: turtlepod
 Requires at least: 6.0
 Tested up to: 6.8
@@ -7,11 +7,11 @@ Stable tag: 0.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Bare-bone SaaS theme for Beruang Budget.
+Mobile-first WordPress theme for Beruang Budget.
 
 == Description ==
 
-Beruang SaaS is a minimal, bare-bone theme designed for the Beruang Budget SaaS application. It provides a clean, lightweight foundation for building SaaS-style WordPress experiences.
+Beruang Budget Theme is a mobile-first theme built for the Beruang Budget application. It provides a clean, lightweight front-end for tracking money, transactions, and budgets — with per-user data, account management, and shortcode-based pages.
 
 == Installation ==
 
@@ -33,8 +33,8 @@ Font Awesome Free Icons
 
 == Copyright ==
 
-Beruang SaaS WordPress Theme, Copyright 2024 David Chandra Purnama
-Beruang SaaS is distributed under the terms of the GNU GPL.
+Beruang Budget Theme WordPress Theme, Copyright 2026 David Chandra Purnama
+Beruang Budget Theme is distributed under the terms of the GNU GPL.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
