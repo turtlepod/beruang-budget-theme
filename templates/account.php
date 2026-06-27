@@ -11,18 +11,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+$beruang_db     = beruang_theme_get_beruang_db_class();
 
 // Handle CSV export before any HTML output.
-if ( is_user_logged_in() && 'POST' === $request_method && isset( $_POST['beruang_user_export_csv'] ) ) {
+if ( is_user_logged_in() && ! empty( $beruang_db ) && 'POST' === $request_method && isset( $_POST['beruang_user_export_csv'] ) ) {
 	if ( ! isset( $_POST['beruang_export_csv_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['beruang_export_csv_nonce'] ) ), 'beruang_user_export_csv' ) ) {
 		wp_die( esc_html__( 'Security check failed.', 'beruang-theme' ) );
 	}
 	$csv_user_id = get_current_user_id();
-	if ( $csv_user_id && class_exists( 'Beruang\DB' ) ) {
-		$transactions = \Beruang\DB::get_transactions( $csv_user_id, array( 'per_page' => 99999 ) );
-		$items        = $transactions['items'];
-		$categories   = \Beruang\DB::get_categories_flat( $csv_user_id, false );
-		$wallets      = \Beruang\DB::get_wallets( $csv_user_id );
+	if ( $csv_user_id ) {
+		$categories   = $beruang_db::get_categories_flat( $csv_user_id, false );
+		$wallets      = $beruang_db::get_wallets( $csv_user_id );
 		$cat_names    = array();
 		$wallet_names = array();
 		foreach ( $categories as $c ) {
@@ -36,28 +35,48 @@ if ( is_user_logged_in() && 'POST' === $request_method && isset( $_POST['beruang
 		$output = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		fprintf( $output, "\xEF\xBB\xBF" ); // UTF-8 BOM for Excel.
 		fputcsv( $output, array( 'id', 'date', 'time', 'description', 'note', 'wallet_id', 'wallet_name', 'category_id', 'category_name', 'amount', 'type' ) );
-		foreach ( $items as $row ) {
-			$cat_id      = isset( $row['category_id'] ) ? (int) $row['category_id'] : 0;
-			$cat_name    = $cat_id && isset( $cat_names[ $cat_id ] ) ? $cat_names[ $cat_id ] : '';
-			$wallet_id   = isset( $row['wallet_id'] ) ? (int) $row['wallet_id'] : 0;
-			$wallet_name = $wallet_id && isset( $wallet_names[ $wallet_id ] ) ? $wallet_names[ $wallet_id ] : __( 'No Wallet', 'beruang-theme' );
-			fputcsv(
-				$output,
+
+		$per_page   = 500;
+		$page       = 1;
+		$max_page   = 1000;
+		$item_count = 0;
+		do {
+			$transactions = $beruang_db::get_transactions(
+				$csv_user_id,
 				array(
-					$row['id'] ?? '',
-					$row['date'] ?? '',
-					$row['time'] ?? '',
-					$row['description'] ?? '',
-					$row['note'] ?? '',
-					$row['wallet_id'] ?? '',
-					$wallet_name,
-					$row['category_id'] ?? '',
-					$cat_name,
-					$row['amount'] ?? '',
-					$row['type'] ?? '',
+					'page'     => $page,
+					'per_page' => $per_page,
 				)
 			);
-		}
+			$items        = is_array( $transactions ) && isset( $transactions['items'] ) && is_array( $transactions['items'] ) ? $transactions['items'] : array();
+			$item_count   = count( $items );
+
+			foreach ( $items as $row ) {
+				$cat_id      = isset( $row['category_id'] ) ? (int) $row['category_id'] : 0;
+				$cat_name    = $cat_id && isset( $cat_names[ $cat_id ] ) ? $cat_names[ $cat_id ] : '';
+				$wallet_id   = isset( $row['wallet_id'] ) ? (int) $row['wallet_id'] : 0;
+				$wallet_name = $wallet_id && isset( $wallet_names[ $wallet_id ] ) ? $wallet_names[ $wallet_id ] : __( 'No Wallet', 'beruang-theme' );
+				fputcsv(
+					$output,
+					array(
+						beruang_theme_sanitize_csv_cell( $row['id'] ?? '' ),
+						beruang_theme_sanitize_csv_cell( $row['date'] ?? '' ),
+						beruang_theme_sanitize_csv_cell( $row['time'] ?? '' ),
+						beruang_theme_sanitize_csv_cell( $row['description'] ?? '' ),
+						beruang_theme_sanitize_csv_cell( $row['note'] ?? '' ),
+						beruang_theme_sanitize_csv_cell( $row['wallet_id'] ?? '' ),
+						beruang_theme_sanitize_csv_cell( $wallet_name ),
+						beruang_theme_sanitize_csv_cell( $row['category_id'] ?? '' ),
+						beruang_theme_sanitize_csv_cell( $cat_name ),
+						beruang_theme_sanitize_csv_cell( $row['amount'] ?? '' ),
+						beruang_theme_sanitize_csv_cell( $row['type'] ?? '' ),
+					)
+				);
+			}
+
+			++$page;
+		} while ( $item_count === $per_page && $page <= $max_page );
+
 		fclose( $output ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		exit;
 	}
@@ -67,7 +86,6 @@ $messages        = array();
 $errors          = array();
 $budget_messages = array();
 $budget_errors   = array();
-$redirect_tab    = 'profile';
 
 if ( is_user_logged_in() && 'POST' === $request_method ) {
 	$current_user = wp_get_current_user();
@@ -135,7 +153,6 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 
 	// Budget settings form.
 	if ( isset( $_POST['beruang_budget_nonce'] ) ) {
-		$redirect_tab = 'budget';
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['beruang_budget_nonce'] ) ), 'beruang_budget_settings_update' ) ) {
 			$budget_errors[] = __( 'Security check failed. Please try again.', 'beruang-theme' );
 		} else {
@@ -161,7 +178,7 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 
 get_header();
 
-$has_export = class_exists( 'Beruang\DB' );
+$has_export = ! empty( $beruang_db );
 
 $account_tabs = array(
 	array(
@@ -200,8 +217,8 @@ if ( $has_export ) {
 					</button>
 				</li>
 			<?php endforeach; ?>
-			<span class="beruang-tab-indicator" aria-hidden="true"></span>
 		</ul>
+		<span class="beruang-tab-indicator" aria-hidden="true"></span>
 	</nav>
 <?php endif; ?>
 
@@ -414,31 +431,6 @@ if ( $has_export ) {
 
 			</div>
 		</div>
-
-		<script>
-		( function () {
-			var hash = window.location.hash ? window.location.hash.slice( 1 ) : '';
-			if ( ! hash ) return;
-			var navEl = document.querySelector( '[data-tabs-nav="account"]' );
-			if ( ! navEl ) return;
-			var tabs  = Array.from( navEl.querySelectorAll( '.beruang-tab' ) );
-			var valid = tabs.some( function ( t ) { return t.dataset.tab === hash; } );
-			if ( ! valid ) return;
-			var contentEl = document.querySelector( '[data-tabs-content="account"]' );
-			var panels    = contentEl ? Array.from( contentEl.querySelectorAll( '.beruang-tab-panel' ) ) : [];
-			tabs.forEach( function ( t ) {
-				var active = t.dataset.tab === hash;
-				t.classList.toggle( 'is-active', active );
-				t.setAttribute( 'aria-selected', active ? 'true' : 'false' );
-				t.setAttribute( 'tabindex', active ? '0' : '-1' );
-			} );
-			panels.forEach( function ( p ) {
-				var active = p.dataset.panel === hash;
-				p.classList.toggle( 'is-active', active );
-				p.setAttribute( 'aria-hidden', active ? 'false' : 'true' );
-			} );
-		}() );
-		</script>
 
 	<?php else : ?>
 		<?php

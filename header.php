@@ -26,7 +26,7 @@ $drawer_content = beruang_theme_get_drawer_content();
 $account_url    = beruang_theme_get_account_page_url();
 ?>
 
-<aside class="site-drawer" id="site-drawer" aria-label="<?php esc_attr_e( 'Main menu', 'beruang-theme' ); ?>" aria-hidden="true">
+<aside class="site-drawer" id="site-drawer" aria-label="<?php esc_attr_e( 'Main menu', 'beruang-theme' ); ?>" aria-hidden="true" aria-modal="true" role="dialog" tabindex="-1">
 	<button class="site-drawer-close" id="site-drawer-close" aria-label="<?php esc_attr_e( 'Close menu', 'beruang-theme' ); ?>">
 		<?php beruang_theme_icon( 'close', array( 'attrs' => array( 'aria-hidden' => 'true' ) ) ); ?>
 	</button>

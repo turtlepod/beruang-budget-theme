@@ -30,7 +30,22 @@ function beruang_theme_setup() {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'automatic-feed-links' );
-	add_filter( 'show_admin_bar', '__return_false' );
+}
+
+add_filter( 'show_admin_bar', 'beruang_theme_show_admin_bar' );
+
+/**
+ * Show admin bar for users with editorial capabilities.
+ *
+ * @param bool $show Current admin bar visibility.
+ * @return bool
+ */
+function beruang_theme_show_admin_bar( $show ) {
+	if ( ! is_user_logged_in() ) {
+		return $show;
+	}
+
+	return current_user_can( 'edit_posts' );
 }
 
 add_action( 'wp_enqueue_scripts', 'beruang_theme_enqueue_assets' );
@@ -191,4 +206,41 @@ function beruang_theme_get_icon( $name, $args = array() ) {
  */
 function beruang_theme_icon( $name, $args = array() ) {
 	echo beruang_theme_get_icon( $name, $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+
+/**
+ * Sanitize CSV cell values to prevent spreadsheet formula injection.
+ *
+ * @param mixed $value CSV value.
+ * @return string
+ */
+function beruang_theme_sanitize_csv_cell( $value ) {
+	$text = (string) $value;
+
+	if ( '' === $text ) {
+		return '';
+	}
+
+	if ( preg_match( '/^[=+\-@]/', $text ) ) {
+		return "'" . $text;
+	}
+
+	return $text;
+}
+
+/**
+ * Resolve the Beruang DB class name across plugin namespace versions.
+ *
+ * @return string Empty when plugin DB class is unavailable.
+ */
+function beruang_theme_get_beruang_db_class() {
+	if ( class_exists( 'BeruangBudget\\DB' ) ) {
+		return 'BeruangBudget\\DB';
+	}
+
+	if ( class_exists( 'Beruang\\DB' ) ) {
+		return 'Beruang\\DB';
+	}
+
+	return '';
 }

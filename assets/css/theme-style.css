@@ -18,6 +18,11 @@
 	--theme-overlay: rgba(0 0 0 / 55%);
 	--theme-transition: 0.25s ease;
 	--theme-font: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, sans-serif;
+	--color-surface: #fff;
+	--color-border: #e2e5ea;
+	--border-radius: 12px;
+	--color-text: #1a1a1b;
+	--color-text-alt: #5c636f;
 }
 
 body {
@@ -27,6 +32,10 @@ body {
 	font-size: 16px;
 	line-height: 1.5;
 	background: #f6f7f8;
+}
+
+body.is-drawer-open {
+	overflow: hidden;
 }
 
 a {
@@ -360,6 +369,14 @@ body.admin-bar .beruang-tab-panel {
 	margin: 0 0 16px;
 	font-size: 0.875rem;
 	color: #666;
+}
+
+#account-panel-export .account-panel-inner {
+	text-align: center;
+}
+
+#account-panel-export .account-submit {
+	margin-inline: auto;
 }
 
 .account-alert {

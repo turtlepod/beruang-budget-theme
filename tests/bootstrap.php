@@ -8,6 +8,9 @@
 // WordPress constants required before loading theme files.
 define( 'ABSPATH', '/' );
 
+// Keep test output clean from third-party deprecations in legacy test helpers.
+error_reporting( E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED );
+
 // Composer autoloader (includes WP_Mock and PHPUnit).
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 

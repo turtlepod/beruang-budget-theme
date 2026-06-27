@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Mobile-first WordPress theme for Beruang Budget.",
-  "license": "GPL-2.0-or-later",
+  "license": "GPL-3.0-or-later",
   "devDependencies": {
     "@10up/babel-preset-default": "^2.1.2",
     "10up-toolkit": "^6.5.1",
@@ -25,7 +25,7 @@
     "lint-fix-js": "eslint --fix \"assets/js/*.js\"",
     "lint-fix-css": "stylelint --fix \"assets/css/**/*.css\"",
     "clean-dist": "rm -rf ./dist",
-    "zip": "npm run build && composer run test && version=$(node -p \"require('./package.json').version\") && cd .. && zip -r /tmp/beruang-theme.$version.zip BeruangTheme -x '*/.?*' -x '*node_modules*' -x '*/vendor/*' && mv /tmp/beruang-theme.$version.zip BeruangTheme/ && echo 'Created BeruangTheme/beruang-theme.'$version'.zip'"
+    "zip": "npm run build && composer run test && version=$(node -p \"require('./package.json').version\") && theme_dir=$(basename \"$PWD\") && cd .. && zip -r /tmp/beruang-theme.$version.zip \"$theme_dir\" -x '*/.?*' -x '*node_modules*' -x '*/vendor/*' && mv /tmp/beruang-theme.$version.zip \"$theme_dir\"/ && echo 'Created '\"$theme_dir\"'/beruang-theme.'$version'.zip'"
   },
   "10up-toolkit": {
     "entry": {

@@ -26,7 +26,7 @@
 				trigger.setAttribute( 'title', canInstall ? '' : 'If install prompt does not appear, use your browser menu to install this app.' );
 
 				if ( trigger.tagName === 'BUTTON' ) {
-					trigger.disabled = false;
+					trigger.disabled = ! canInstall;
 				}
 			} );
 		}
@@ -309,22 +309,36 @@
 	const drawer    = document.getElementById( 'site-drawer' );
 	const overlay   = document.getElementById( 'site-drawer-overlay' );
 	const closeBtn  = document.getElementById( 'site-drawer-close' );
+	let previousFocusedElement = null;
 
 	if ( ! hamburger || ! drawer || ! overlay ) return;
 
 	function openDrawer() {
+		previousFocusedElement = document.activeElement;
 		drawer.classList.add( 'is-open' );
 		overlay.classList.add( 'is-open' );
 		drawer.setAttribute( 'aria-hidden', 'false' );
+		overlay.setAttribute( 'aria-hidden', 'false' );
 		hamburger.setAttribute( 'aria-expanded', 'true' );
-		closeBtn && closeBtn.focus();
+		document.body.classList.add( 'is-drawer-open' );
+		if ( closeBtn ) {
+			closeBtn.focus();
+		} else {
+			drawer.focus();
+		}
 	}
 
 	function closeDrawer() {
 		drawer.classList.remove( 'is-open' );
 		overlay.classList.remove( 'is-open' );
 		drawer.setAttribute( 'aria-hidden', 'true' );
+		overlay.setAttribute( 'aria-hidden', 'true' );
 		hamburger.setAttribute( 'aria-expanded', 'false' );
+		document.body.classList.remove( 'is-drawer-open' );
+		if ( previousFocusedElement && typeof previousFocusedElement.focus === 'function' ) {
+			previousFocusedElement.focus();
+			return;
+		}
 		hamburger.focus();
 	}
 
@@ -333,6 +347,25 @@
 	closeBtn && closeBtn.addEventListener( 'click', closeDrawer );
 
 	document.addEventListener( 'keydown', function ( e ) {
+		if ( e.key === 'Tab' && drawer.classList.contains( 'is-open' ) ) {
+			const focusable = drawer.querySelectorAll( 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])' );
+			if ( ! focusable.length ) {
+				e.preventDefault();
+				drawer.focus();
+				return;
+			}
+			const first = focusable[ 0 ];
+			const last = focusable[ focusable.length - 1 ];
+
+			if ( e.shiftKey && document.activeElement === first ) {
+				e.preventDefault();
+				last.focus();
+			} else if ( ! e.shiftKey && document.activeElement === last ) {
+				e.preventDefault();
+				first.focus();
+			}
+		}
+
 		if ( e.key === 'Escape' && drawer.classList.contains( 'is-open' ) ) {
 			closeDrawer();
 		}
