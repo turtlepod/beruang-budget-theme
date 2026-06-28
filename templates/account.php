@@ -316,7 +316,7 @@ if ( $has_export ) {
 						</p>
 
 						<?php wp_nonce_field( 'beruang_account_update', 'beruang_account_nonce' ); ?>
-						<button type="submit" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Save Changes', 'beruang-budget-theme' ); ?></button>
+						<div class="beruang"><button type="submit" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Save Changes', 'beruang-budget-theme' ); ?></button></div>
 					</form>
 
 					<p class="account-logout-wrap">
@@ -397,7 +397,7 @@ if ( $has_export ) {
 						</p>
 
 						<?php wp_nonce_field( 'beruang_budget_settings_update', 'beruang_budget_nonce' ); ?>
-						<button type="submit" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Save Budget Settings', 'beruang-budget-theme' ); ?></button>
+						<div class="beruang"><button type="submit" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Save Budget Settings', 'beruang-budget-theme' ); ?></button></div>
 					</form>
 				</div>
 				</section>
@@ -416,7 +416,7 @@ if ( $has_export ) {
 					<p class="account-section-desc"><?php esc_html_e( 'Download all your transactions as a CSV file.', 'beruang-budget-theme' ); ?></p>
 					<form method="post">
 						<?php wp_nonce_field( 'beruang_user_export_csv', 'beruang_export_csv_nonce' ); ?>
-						<button type="submit" name="beruang_user_export_csv" value="1" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Export Transactions as CSV', 'beruang-budget-theme' ); ?></button>
+						<div class="beruang"><button type="submit" name="beruang_user_export_csv" value="1" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Export Transactions as CSV', 'beruang-budget-theme' ); ?></button></div>
 					</form>
 				</div>
 				</section>
