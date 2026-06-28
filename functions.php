@@ -128,16 +128,20 @@ function enqueue_account_assets() {
 	if ( ! is_page_template( 'templates/account.php' ) ) {
 		return;
 	}
-	if ( wp_script_is( 'password-strength-meter', 'registered' ) ) {
-		wp_enqueue_script( 'password-strength-meter' );
-	}
+
+	wp_enqueue_script( 'password-strength-meter' );
+
 	$current_user = wp_get_current_user();
-	$pw_blacklist = array_values( array_filter( array(
-		$current_user->user_login,
-		$current_user->display_name,
-		$current_user->user_email,
-		get_bloginfo( 'name' ),
-	) ) );
+	$pw_blacklist = array_values(
+		array_filter(
+			array(
+				$current_user->user_login,
+				$current_user->display_name,
+				$current_user->user_email,
+				get_bloginfo( 'name' ),
+			)
+		)
+	);
 	wp_add_inline_script(
 		'beruang-budget-theme',
 		'(function(){
