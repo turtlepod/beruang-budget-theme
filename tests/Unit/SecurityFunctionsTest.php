@@ -74,9 +74,10 @@ class SecurityFunctionsTest extends TestCase {
 	// ── settings_sanitize() ─────────────────────────────────────────────────
 
 	public function test_settings_sanitize_returns_defaults_for_empty_input(): void {
+		// wp_kses_post is only called when drawer_content key is set — not for empty/default.
 		WP_Mock::userFunction( 'wp_kses_post', [
 			'return' => '',
-			'times'  => 1,
+			'times'  => 0,
 		] );
 
 		$result = settings_sanitize( array() );
