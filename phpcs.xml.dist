@@ -17,11 +17,11 @@
 	<exclude-pattern>/tests/</exclude-pattern>
 	<exclude-pattern>/assets/js/</exclude-pattern>
 
-	<!-- Theme text domain is beruang-theme -->
+	<!-- Theme text domain is beruang-budget-theme -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="beruang-theme"/>
+				<element value="beruang-budget-theme"/>
 			</property>
 		</properties>
 	</rule>
