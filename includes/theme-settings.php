@@ -101,7 +101,7 @@ function settings_sanitize( $input ) {
  *
  * @return array<string, mixed>
  */
-function get_settings() {
+function theme_settings() {
 	static $cache = null;
 
 	if ( null !== $cache ) {
@@ -129,7 +129,7 @@ function get_settings() {
  * Render drawer content settings field.
  */
 function settings_render_drawer_field() {
-	$settings = get_settings();
+	$settings = theme_settings();
 	wp_editor(
 		$settings['drawer_content'],
 		'beruang_drawer_content',
@@ -145,7 +145,7 @@ function settings_render_drawer_field() {
  * Render account page settings field.
  */
 function settings_render_account_field() {
-	$settings   = get_settings();
+	$settings   = theme_settings();
 	$field_name = BERUANG_BUDGET_THEME_SETTINGS_OPTION . '[account_page_id]';
 	$none_label = __( 'Select a page', 'beruang-budget-theme' );
 
@@ -171,7 +171,7 @@ function settings_render_account_field() {
  * Render disable front-end admin bar settings field.
  */
 function settings_render_disable_admin_bar_field() {
-	$settings   = get_settings();
+	$settings   = theme_settings();
 	$field_name = BERUANG_BUDGET_THEME_SETTINGS_OPTION . '[disable_admin_bar]';
 	?>
 	<label for="beruang-disable-admin-bar">
@@ -214,7 +214,7 @@ function settings_render_page() {
  * @return string
  */
 function get_drawer_content() {
-	$settings = get_settings();
+	$settings = theme_settings();
 	return is_string( $settings['drawer_content'] ) ? $settings['drawer_content'] : '';
 }
 
@@ -224,7 +224,7 @@ function get_drawer_content() {
  * @return int
  */
 function get_account_page_id() {
-	$settings = get_settings();
+	$settings = theme_settings();
 	return absint( $settings['account_page_id'] );
 }
 
@@ -249,6 +249,6 @@ function get_account_page_url() {
  * @return bool
  */
 function is_frontend_admin_bar_disabled() {
-	$settings = get_settings();
+	$settings = theme_settings();
 	return ! empty( $settings['disable_admin_bar'] );
 }

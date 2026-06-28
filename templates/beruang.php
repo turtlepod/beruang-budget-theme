@@ -95,7 +95,13 @@ if ( is_user_logged_in() ) {
 			$content = get_the_content();
 			if ( ! empty( trim( wp_strip_all_tags( $content, true ) ) ) ) {
 				$has_content = true;
-				the_content();
+				?>
+				<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+					<div class="entry-content">
+						<?php the_content(); ?>
+					</div>
+				</article>
+				<?php
 			}
 		endwhile;
 

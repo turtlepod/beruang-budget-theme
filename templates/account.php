@@ -308,8 +308,29 @@ if ( $has_export ) {
 							<span class="account-pw-wrap">
 								<input type="password" id="account-password" name="account_password" autocomplete="new-password" placeholder="<?php esc_attr_e( 'Leave blank to keep current password', 'beruang-budget-theme' ); ?>">
 								<button type="button" id="account-pw-toggle" class="account-pw-toggle" aria-label="<?php esc_attr_e( 'Show password', 'beruang-budget-theme' ); ?>" aria-pressed="false">
-									<?php icon( 'eye-open', array( 'attrs' => array( 'id' => 'account-pw-eye-open', 'aria-hidden' => 'true' ) ) ); ?>
-									<?php icon( 'eye-closed', array( 'attrs' => array( 'id' => 'account-pw-eye-closed', 'aria-hidden' => 'true', 'style' => 'display:none' ) ) ); ?>
+									<?php
+									icon(
+										'eye-open',
+										array(
+											'attrs' => array(
+												'id' => 'account-pw-eye-open',
+												'aria-hidden' => 'true',
+											),
+										)
+									);
+									?>
+									<?php
+									icon(
+										'eye-closed',
+										array(
+											'attrs' => array(
+												'id'    => 'account-pw-eye-closed',
+												'aria-hidden' => 'true',
+												'style' => 'display:none',
+											),
+										)
+									);
+									?>
 								</button>
 							</span>
 							<span id="account-password-strength" class="account-password-strength" aria-live="polite"></span>
