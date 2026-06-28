@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $show_login_form  = ! empty( $show_login_form );
-$redirect_url     = isset( $login_redirect_url ) && is_string( $login_redirect_url ) ? $login_redirect_url : $login_url;
+$redirect_url     = isset( $login_redirect_url ) && is_string( $login_redirect_url ) ? $login_redirect_url : $login_url; // login_redirect_url is set by beruang.php template; falls back to $login_url.
 $account_page_url = get_account_page_url();
 $link_url         = $account_page_url ? $account_page_url : $login_url;
 ?>
