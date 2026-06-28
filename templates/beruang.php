@@ -52,7 +52,7 @@ if ( is_user_logged_in() ) {
 				<li>
 					<button
 						type="button"
-						class="beruang-tab<?php echo 0 === $index ? ' is-active' : ''; ?>"
+						class="beruang-tab<?php echo esc_attr( 0 === $index ? ' is-active' : '' ); ?>"
 						id="beruang-tab-<?php echo esc_attr( $tab['id'] ); ?>"
 						data-tab="<?php echo esc_attr( $tab['id'] ); ?>"
 						role="tab"
@@ -75,7 +75,7 @@ if ( is_user_logged_in() ) {
 			<div class="beruang-tabs-strip">
 			<?php foreach ( $tabs as $index => $tab ) : ?>
 				<section
-					class="beruang-tab-panel<?php echo 0 === $index ? ' is-active' : ''; ?>"
+					class="beruang-tab-panel<?php echo esc_attr( 0 === $index ? ' is-active' : '' ); ?>"
 					id="beruang-panel-<?php echo esc_attr( $tab['id'] ); ?>"
 					data-panel="<?php echo esc_attr( $tab['id'] ); ?>"
 					role="tabpanel"
