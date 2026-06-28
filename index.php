@@ -2,7 +2,7 @@
 /**
  * Main template file.
  *
- * @package BeruangTheme
+ * @package BeruangBudgetTheme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -30,7 +30,7 @@ get_header();
 		endwhile;
 	else :
 		?>
-		<p><?php esc_html_e( 'Nothing found.', 'beruang-theme' ); ?></p>
+		<p><?php esc_html_e( 'Nothing found.', 'beruang-budget-theme' ); ?></p>
 		<?php
 	endif;
 	?>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<ruleset name="BeruangTheme">
+	<description>PHPCS rules for BeruangTheme — WordPress theme standards.</description>
+
+	<!-- Only scan PHP files -->
+	<arg name="extensions" value="php"/>
+
+	<rule ref="WordPress"/>
+
+	<!-- PHP 8.2+ compatibility -->
+	<config name="testVersion" value="8.2-"/>
+
+	<!-- Exclude non-source directories -->
+	<exclude-pattern>/node_modules/</exclude-pattern>
+	<exclude-pattern>/vendor/</exclude-pattern>
+	<exclude-pattern>/dist/</exclude-pattern>
+	<exclude-pattern>/tests/</exclude-pattern>
+	<exclude-pattern>/assets/js/</exclude-pattern>
+
+	<!-- Theme text domain is beruang-theme -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="beruang-theme"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Template files use local variables ($tabs, $errors, $current_user, etc.)
+	     that WPCS flags as global overrides. These are standard theme patterns. -->
+	<rule ref="WordPress.WP.GlobalVariablesOverride">
+		<severity>0</severity>
+	</rule>
+</ruleset>

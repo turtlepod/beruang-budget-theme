@@ -1,8 +1,10 @@
 # Dependencies
 node_modules/
+vendor/
 
 # Build output
 dist/
+*.zip
 
 # OS
 .DS_Store
@@ -14,3 +16,4 @@ Thumbs.db
 
 # Logs
 *.log
+.phpunit.result.cache

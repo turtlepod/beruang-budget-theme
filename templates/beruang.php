@@ -1,9 +1,9 @@
 <?php
 /**
- * Template Name: Beruang Theme
+ * Template Name: Beruang Budget Theme
  * Template Post Type: page
  *
- * @package BeruangTheme
+ * @package BeruangBudgetTheme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,27 +18,27 @@ if ( is_user_logged_in() ) {
 	$tabs = array(
 		array(
 			'id'        => 'form',
-			'label'     => __( 'Form', 'beruang-theme' ),
+			'label'     => __( 'Form', 'beruang-budget-theme' ),
 			'shortcode' => '[beruang-form]',
 		),
 		array(
 			'id'        => 'list',
-			'label'     => __( 'List', 'beruang-theme' ),
+			'label'     => __( 'List', 'beruang-budget-theme' ),
 			'shortcode' => '[beruang-list]',
 		),
 		array(
 			'id'        => 'budget',
-			'label'     => __( 'Budget', 'beruang-theme' ),
+			'label'     => __( 'Budget', 'beruang-budget-theme' ),
 			'shortcode' => '[beruang-budget]',
 		),
 		array(
 			'id'        => 'graph',
-			'label'     => __( 'Graph', 'beruang-theme' ),
+			'label'     => __( 'Graph', 'beruang-budget-theme' ),
 			'shortcode' => '[beruang-graph]',
 		),
 		array(
 			'id'        => 'wallet',
-			'label'     => __( 'Wallet', 'beruang-theme' ),
+			'label'     => __( 'Wallet', 'beruang-budget-theme' ),
 			'shortcode' => '[beruang-wallet]',
 		),
 	);
@@ -46,8 +46,8 @@ if ( is_user_logged_in() ) {
 ?>
 
 <?php if ( is_user_logged_in() ) : ?>
-	<nav class="site-nav beruang-tabs-nav" data-tabs-nav="beruang" aria-label="<?php esc_attr_e( 'Beruang sections', 'beruang-theme' ); ?>">
-		<ul role="tablist" aria-label="<?php esc_attr_e( 'Beruang tabs', 'beruang-theme' ); ?>">
+	<nav class="site-nav beruang-tabs-nav" data-tabs-nav="beruang" aria-label="<?php esc_attr_e( 'Beruang sections', 'beruang-budget-theme' ); ?>">
+		<ul role="tablist" aria-label="<?php esc_attr_e( 'Beruang tabs', 'beruang-budget-theme' ); ?>">
 			<?php foreach ( $tabs as $index => $tab ) : ?>
 				<li>
 					<button
@@ -64,8 +64,8 @@ if ( is_user_logged_in() ) {
 					</button>
 				</li>
 			<?php endforeach; ?>
-			<span class="beruang-tab-indicator" aria-hidden="true"></span>
 		</ul>
+		<span class="beruang-tab-indicator" aria-hidden="true"></span>
 	</nav>
 <?php endif; ?>
 
@@ -87,36 +87,24 @@ if ( is_user_logged_in() ) {
 			<?php endforeach; ?>
 			</div>
 		</div>
-		<script>
-		( function () {
-			var hash = window.location.hash ? window.location.hash.slice( 1 ) : '';
-			if ( ! hash ) return;
-			var navEl = document.querySelector( '[data-tabs-nav="beruang"]' );
-			if ( ! navEl ) return;
-			var tabs  = Array.from( navEl.querySelectorAll( '.beruang-tab' ) );
-			var valid = tabs.some( function ( t ) { return t.dataset.tab === hash; } );
-			if ( ! valid ) return;
-			var contentEl = document.querySelector( '[data-tabs-content="beruang"]' );
-			var panels    = contentEl ? Array.from( contentEl.querySelectorAll( '.beruang-tab-panel' ) ) : [];
-			tabs.forEach( function ( t ) {
-				var active = t.dataset.tab === hash;
-				t.classList.toggle( 'is-active', active );
-				t.setAttribute( 'aria-selected', active ? 'true' : 'false' );
-				t.setAttribute( 'tabindex', active ? '0' : '-1' );
-			} );
-			panels.forEach( function ( p ) {
-				var active = p.dataset.panel === hash;
-				p.classList.toggle( 'is-active', active );
-				p.setAttribute( 'aria-hidden', active ? 'false' : 'true' );
-			} );
-		}() );
-		</script>
 	<?php else : ?>
 		<?php
+		$has_content = false;
 		while ( have_posts() ) :
 			the_post();
-			the_content();
+			$content = get_the_content();
+			if ( ! empty( trim( wp_strip_all_tags( $content ) ) ) ) {
+				$has_content = true;
+				the_content();
+			}
 		endwhile;
+
+		if ( ! $has_content ) :
+				$heading   = __( 'Beruang Budget', 'beruang-budget-theme' );
+				$desc      = __( 'Track your money, transactions, and budgets. Please log in to get started.', 'beruang-budget-theme' );
+				$login_url = wp_login_url( get_permalink() );
+				include get_template_directory() . '/templates/partials/login-prompt.php';
+			endif;
 		?>
 	<?php endif; ?>
 </main>

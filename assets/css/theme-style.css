@@ -1,4 +1,4 @@
-/* Beruang Theme – theme styles */
+/* Beruang Budget Theme – theme styles */
 
 /* ── Reset & base ─────────────────────────────────── */
 *,
@@ -8,25 +8,53 @@
 }
 
 :root {
-	--theme-header-bg: #1a1a1b;
-	--theme-header-height: 48px;
-	--theme-nav-height: 40px;
-	--theme-accent: #fff;
-	--theme-text: #fff;
-	--theme-text-muted: rgba(255 255 255 / 60%);
-	--theme-drawer-width: 260px;
-	--theme-overlay: rgba(0 0 0 / 55%);
-	--theme-transition: 0.25s ease;
-	--theme-font: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, sans-serif;
+	--bbt-white: #ffffff;
+	--bbt-header-bg: #1a1a1b;
+	--bbt-header-height: 48px;
+	--bbt-nav-height: 40px;
+	--bbt-accent: var(--bbt-white);
+	--bbt-text: var(--bbt-white);
+	--bbt-text-muted: rgba(255 255 255 / 60%);
+	--bbt-subtle: rgba(255 255 255 / 8%);
+	--bbt-hover-bg: rgba(255 255 255 / 10%);
+	--bbt-btn-border: rgba(255 255 255 / 32%);
+	--bbt-drawer-width: 260px;
+	--bbt-overlay: rgba(0 0 0 / 55%);
+	--bbt-transition: 0.25s ease;
+	--bbt-font: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, sans-serif;
+	--bbt-color-bg: #f6f7f8;
+	--bbt-color-surface: var(--bbt-white);
+	--bbt-color-border: #e2e5ea;
+	--bbt-radius: 12px;
+	--bbt-radius-sm: 4px;
+	--bbt-color-text: #1a1a1b;
+	--bbt-color-text-alt: #5c636f;
+	--bbt-color-gray: #666666;
+	--bbt-color-input-border: #d5d8dd;
+	--bbt-color-btn-bg: #2271b1;
+	--bbt-color-btn-bg-hover: #135e96;
+	--bbt-color-btn-text: var(--bbt-white);
+	--bbt-color-alert-error-bg: #fde8e8;
+	--bbt-color-alert-error-text: #8b1d1d;
+	--bbt-color-alert-success-bg: #e8f8ee;
+	--bbt-color-alert-success-text: #155c33;
+	--bbt-color-strength-weak: #c0392b;
+	--bbt-color-strength-fair: #e67e22;
+	--bbt-color-strength-good: #27ae60;
+	--bbt-color-strength-strong: #2980b9;
 }
 
 body {
 	margin: 0;
 	padding: 0;
-	font-family: var(--theme-font);
+	font-family: var(--bbt-font);
 	font-size: 16px;
 	line-height: 1.5;
-	background: #f6f7f8;
+	background: var(--bbt-color-bg);
+}
+
+body.is-drawer-open {
+	overflow: hidden;
 }
 
 a {
@@ -53,14 +81,14 @@ button {
 	position: sticky;
 	top: 0;
 	z-index: 100;
-	background: var(--theme-header-bg);
-	color: var(--theme-text);
+	background: var(--bbt-header-bg);
+	color: var(--bbt-text);
 }
 
 .site-header-inner {
 	display: flex;
 	align-items: center;
-	height: var(--theme-header-height);
+	height: var(--bbt-header-height);
 	padding: 0 12px;
 	gap: 12px;
 }
@@ -73,7 +101,7 @@ button {
 	width: 32px;
 	height: 32px;
 	flex-shrink: 0;
-	color: var(--theme-text);
+	color: var(--bbt-text);
 }
 
 .site-hamburger svg {
@@ -88,15 +116,15 @@ button {
 	align-items: center;
 	justify-content: flex-start;
 	margin-right: auto;
-	color: var(--theme-text);
+	color: var(--bbt-text);
 	line-height: 1;
 }
 
 .site-logo-icon {
 	display: block;
-	width: 28px;
-	height: 28px;
-	color: #fff;
+	width: 50px;
+	height: 50px;
+	color: var(--bbt-text);
 }
 
 /* ── Profile ──────────────────────────────────────── */
@@ -112,7 +140,7 @@ button {
 	align-items: center;
 	justify-content: center;
 	overflow: hidden;
-	color: var(--theme-text);
+	color: var(--bbt-text);
 }
 
 .site-profile-avatar svg {
@@ -124,11 +152,11 @@ button {
 /* ── Nav tabs ─────────────────────────────────────── */
 .site-nav {
 	position: sticky;
-	top: var(--theme-header-height);
+	top: var(--bbt-header-height);
 	z-index: 90;
-	background: var(--theme-header-bg);
-	color: var(--theme-text);
-	border-top: 1px solid rgba(255 255 255 / 8%);
+	background: var(--bbt-header-bg);
+	color: var(--bbt-text);
+	border-top: 1px solid var(--bbt-subtle);
 	overflow-x: auto;
 	scrollbar-width: none;
 
@@ -141,7 +169,7 @@ button {
 		display: flex;
 		align-items: stretch;
 		justify-content: center;
-		height: var(--theme-nav-height);
+		height: var(--bbt-nav-height);
 		padding: 0 4px;
 		gap: 2px;
 		white-space: nowrap;
@@ -155,19 +183,19 @@ button {
 		height: 100%;
 		font-size: 0.875rem;
 		font-weight: 500;
-		color: var(--theme-text-muted);
+		color: var(--bbt-text-muted);
 		border-bottom: 2px solid transparent;
 		border-top: 0;
 		border-left: 0;
 		border-right: 0;
-		transition: color var(--theme-transition), border-color var(--theme-transition);
+		transition: color var(--bbt-transition), border-color var(--bbt-transition);
 
 		&:hover {
-			color: var(--theme-text);
+			color: var(--bbt-text);
 		}
 
 		&.is-active {
-			color: var(--theme-text);
+			color: var(--bbt-text);
 		}
 	}
 
@@ -176,28 +204,28 @@ button {
 		bottom: 0;
 		left: 0;
 		height: 2px;
-		background: var(--theme-accent);
-		transition: transform var(--theme-transition), width var(--theme-transition);
+		background: var(--bbt-accent);
+		transition: transform var(--bbt-transition), width var(--bbt-transition);
 		pointer-events: none;
 		will-change: transform, width;
 	}
 }
 
 body.admin-bar .site-nav {
-	top: calc(var(--theme-header-height) + 32px);
+	top: calc(var(--bbt-header-height) + 32px);
 }
 
 body.admin-bar .beruang-tab-panel {
-	min-height: calc(100dvh - var(--theme-header-height) - var(--theme-nav-height) - 32px - 48px);
+	min-height: calc(100dvh - var(--bbt-header-height) - var(--bbt-nav-height) - 32px - 48px);
 }
 
 @media (width <= 782px) {
 	body.admin-bar .site-nav {
-		top: calc(var(--theme-header-height) + 46px);
+		top: calc(var(--bbt-header-height) + 46px);
 	}
 
 	body.admin-bar .beruang-tab-panel {
-		min-height: calc(100dvh - var(--theme-header-height) - var(--theme-nav-height) - 46px - 48px);
+		min-height: calc(100dvh - var(--bbt-header-height) - var(--bbt-nav-height) - 46px - 48px);
 	}
 }
 
@@ -206,10 +234,10 @@ body.admin-bar .beruang-tab-panel {
 	position: fixed;
 	inset: 0;
 	z-index: 200;
-	background: var(--theme-overlay);
+	background: var(--bbt-overlay);
 	opacity: 0;
 	visibility: hidden;
-	transition: opacity var(--theme-transition), visibility var(--theme-transition);
+	transition: opacity var(--bbt-transition), visibility var(--bbt-transition);
 
 	&.is-open {
 		opacity: 1;
@@ -223,12 +251,12 @@ body.admin-bar .beruang-tab-panel {
 	top: 0;
 	left: 0;
 	z-index: 300;
-	width: var(--theme-drawer-width);
+	width: var(--bbt-drawer-width);
 	height: 100%;
-	background: var(--theme-header-bg);
-	color: var(--theme-text);
+	background: var(--bbt-header-bg);
+	color: var(--bbt-text);
 	transform: translateX(-100%);
-	transition: transform var(--theme-transition);
+	transition: transform var(--bbt-transition);
 	overflow-y: auto;
 	padding: 12px 0;
 
@@ -245,11 +273,11 @@ body.admin-bar .beruang-tab-panel {
 	height: 40px;
 	margin: 4px 8px 8px;
 	border-radius: 50%;
-	color: var(--theme-text);
-	transition: background var(--theme-transition);
+	color: var(--bbt-text);
+	transition: background var(--bbt-transition);
 
 	&:hover {
-		background: rgba(255 255 255 / 10%);
+		background: var(--bbt-hover-bg);
 	}
 }
 
@@ -265,7 +293,7 @@ body.admin-bar .beruang-tab-panel {
 
 .site-drawer-content {
 	padding: 8px 20px 16px;
-	color: var(--theme-text-muted);
+	color: var(--bbt-text-muted);
 	font-size: 0.95rem;
 	line-height: 1.6;
 
@@ -278,7 +306,7 @@ body.admin-bar .beruang-tab-panel {
 	}
 
 	& a {
-		color: var(--theme-text);
+		color: var(--bbt-text);
 		text-decoration: none;
 	}
 
@@ -288,10 +316,10 @@ body.admin-bar .beruang-tab-panel {
 		align-items: center;
 		justify-content: center;
 		padding: 8px 12px;
-		border-radius: 8px;
-		border: 1px solid rgba(255 255 255 / 32%);
-		background: rgba(255 255 255 / 10%);
-		color: var(--theme-text);
+		border-radius: var(--bbt-radius-sm);
+		border: 1px solid var(--bbt-btn-border);
+		background: var(--bbt-hover-bg);
+		color: var(--bbt-text);
 		text-decoration: none;
 		font-size: 0.9rem;
 		font-weight: 600;
@@ -311,12 +339,12 @@ body.admin-bar .beruang-tab-panel {
 		padding: 12px 20px;
 		font-size: 0.95rem;
 		font-weight: 500;
-		color: var(--theme-text-muted);
-		transition: background var(--theme-transition), color var(--theme-transition);
+		color: var(--bbt-text-muted);
+		transition: background var(--bbt-transition), color var(--bbt-transition);
 
 		&:hover {
-			background: rgba(255 255 255 / 8%);
-			color: var(--theme-text);
+			background: var(--bbt-subtle);
+			color: var(--bbt-text);
 		}
 	}
 }
@@ -331,7 +359,7 @@ body.admin-bar .beruang-tab-panel {
 .beruang-tabs-content {
 	position: relative;
 	overflow: hidden;
-	transition: height var(--theme-transition);
+	transition: height var(--bbt-transition);
 }
 
 .beruang-tabs-strip {
@@ -339,12 +367,13 @@ body.admin-bar .beruang-tab-panel {
 	align-items: flex-start;
 	gap: 16px;
 	width: 100%;
+	will-change: transform;
 }
 
 .beruang-tab-panel {
 	flex: 0 0 100%;
 	min-width: 0;
-	min-height: calc(100dvh - var(--theme-header-height) - var(--theme-nav-height) - 48px);
+	min-height: calc(100dvh - var(--bbt-header-height) - var(--bbt-nav-height) - 48px);
 }
 
 .account-tab-panel {
@@ -359,7 +388,15 @@ body.admin-bar .beruang-tab-panel {
 .account-section-desc {
 	margin: 0 0 16px;
 	font-size: 0.875rem;
-	color: #666;
+	color: var(--bbt-color-gray);
+}
+
+#account-panel-export .account-panel-inner {
+	text-align: center;
+}
+
+#account-panel-export .account-submit {
+	margin-inline: auto;
 }
 
 .account-alert {
@@ -377,13 +414,13 @@ body.admin-bar .beruang-tab-panel {
 }
 
 .account-alert-error {
-	background: #fde8e8;
-	color: #8b1d1d;
+	background: var(--bbt-color-alert-error-bg);
+	color: var(--bbt-color-alert-error-text);
 }
 
 .account-alert-success {
-	background: #e8f8ee;
-	color: #155c33;
+	background: var(--bbt-color-alert-success-bg);
+	color: var(--bbt-color-alert-success-text);
 }
 
 .account-form {
@@ -402,23 +439,23 @@ body.admin-bar .beruang-tab-panel {
 .account-field label {
 	font-size: 0.875rem;
 	font-weight: 500;
-	color: #444;
+	color: var(--bbt-color-gray);
 }
 
 .account-field input,
 .account-field select {
 	padding: 10px 12px;
-	border: 1px solid #d5d8dd;
-	border-radius: 8px;
+	border: 1px solid var(--bbt-color-input-border);
+	border-radius: var(--bbt-radius-sm);
 	font: inherit;
-	background: #fff;
-	color: #1a1a1b;
+	background: var(--bbt-color-surface);
+	color: var(--bbt-color-text);
 	appearance: auto;
 }
 
 .account-field-hint {
 	font-size: 0.8rem;
-	color: #888;
+	color: var(--bbt-color-gray);
 }
 
 .account-pw-wrap {
@@ -441,11 +478,11 @@ body.admin-bar .beruang-tab-panel {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: #aaa;
-	transition: color var(--theme-transition);
+	color: var(--bbt-color-gray);
+	transition: color var(--bbt-transition);
 
 	&:hover {
-		color: #555;
+		color: var(--bbt-color-gray);
 	}
 
 	& svg {
@@ -464,29 +501,35 @@ body.admin-bar .beruang-tab-panel {
 
 .account-password-strength.strength-0,
 .account-password-strength.strength-1 {
-	color: #c0392b;
+	color: var(--bbt-color-strength-weak);
 }
 
 .account-password-strength.strength-2 {
-	color: #e67e22;
+	color: var(--bbt-color-strength-fair);
 }
 
 .account-password-strength.strength-3 {
-	color: #27ae60;
+	color: var(--bbt-color-strength-good);
 }
 
 .account-password-strength.strength-4 {
-	color: #2980b9;
+	color: var(--bbt-color-strength-strong);
 }
 
 .account-submit {
 	width: fit-content;
 	padding: 10px 16px;
-	border-radius: 8px;
-	background: #1a1a1b;
-	color: #fff;
+	border-radius: var(--bbt-radius-sm);
+	background: var(--bbt-color-btn-bg);
+	color: var(--bbt-color-btn-text);
 	font-weight: 600;
 	margin-top: 6px;
+	cursor: pointer;
+	transition: background var(--bbt-transition);
+
+	&:hover {
+		background: var(--bbt-color-btn-bg-hover);
+	}
 }
 
 .account-logout-wrap {
@@ -494,8 +537,91 @@ body.admin-bar .beruang-tab-panel {
 }
 
 .account-logout {
-	color: #1a1a1b;
+	color: var(--bbt-color-text);
 	text-decoration: underline;
 }
 
+/* ── Login prompt ─────────────────────────────────── */
+.beruang-login-prompt {
+	max-width: 500px;
+	margin: 3rem auto;
+	padding: 2rem;
+	text-align: center;
+	background: var(--bbt-color-surface);
+	border: 1px solid var(--bbt-color-border);
+	border-radius: var(--bbt-radius);
+}
 
+.beruang-login-prompt h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1.35rem;
+	color: var(--bbt-color-text);
+}
+
+.beruang-login-prompt p {
+	margin: 0 0 1.5rem;
+	color: var(--bbt-color-text-alt);
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+.beruang-login-form-wrap {
+	text-align: left;
+}
+
+.beruang-login-form-wrap form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.beruang-login-form-wrap label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--bbt-color-gray);
+}
+
+.beruang-login-form-wrap input[type="text"],
+.beruang-login-form-wrap input[type="password"] {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--bbt-color-input-border);
+	border-radius: var(--bbt-radius-sm);
+	font: inherit;
+	background: var(--bbt-color-surface);
+	color: var(--bbt-color-text);
+}
+
+.beruang-login-form-wrap .login-submit {
+	margin: 0;
+}
+
+.beruang-login-form-wrap .button {
+	width: 100%;
+	padding: 10px 16px;
+	border: 0;
+	border-radius: var(--bbt-radius-sm);
+	background: var(--bbt-color-btn-bg);
+	color: var(--bbt-color-btn-text);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background var(--bbt-transition);
+
+	&:hover {
+		background: var(--bbt-color-btn-bg-hover);
+	}
+}
+
+/* ── Reduced motion ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+	.site-drawer,
+	.site-drawer-overlay,
+	.beruang-tabs-content,
+	.beruang-tabs-strip,
+	.beruang-tab-indicator {
+		transition: none !important;
+	}
+}
