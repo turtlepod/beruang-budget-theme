@@ -40,7 +40,7 @@ $account_url    = get_account_page_url();
 				<h2><?php esc_html_e( 'Beruang Budget', 'beruang-budget-theme' ); ?></h2>
 				<p><?php esc_html_e( 'Track money, transactions, and budgets. Per-user data with shortcodes and admin pages.', 'beruang-budget-theme' ); ?></p>
 				<?php if ( shortcode_exists( 'beruang_install_button' ) ) : ?>
-					<?php echo do_shortcode( '[beruang_install_button]' ); ?>
+					<?php echo wp_kses_post( do_shortcode( '[beruang_install_button]' ) ); ?>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>

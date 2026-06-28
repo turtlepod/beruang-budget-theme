@@ -82,7 +82,7 @@ if ( is_user_logged_in() ) {
 					aria-labelledby="beruang-tab-<?php echo esc_attr( $tab['id'] ); ?>"
 					aria-hidden="<?php echo 0 === $index ? 'false' : 'true'; ?>"
 				>
-					<?php echo do_shortcode( $tab['shortcode'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo wp_kses_post( do_shortcode( $tab['shortcode'] ) ); ?>
 				</section>
 			<?php endforeach; ?>
 			</div>
