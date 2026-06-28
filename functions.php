@@ -139,7 +139,7 @@ function enqueue_account_assets() {
 		get_bloginfo( 'name' ),
 	) ) );
 	wp_add_inline_script(
-		'password-strength-meter',
+		'beruang-budget-theme',
 		'(function(){
 			var passField = document.getElementById("account-password");
 			var strengthEl = document.getElementById("account-password-strength");
