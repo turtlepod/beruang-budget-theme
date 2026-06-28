@@ -40,7 +40,7 @@ if ( is_user_logged_in() && ! empty( $beruang_db ) && 'POST' === $request_method
 
 		$per_page   = 500;
 		$page       = 1;
-		$max_page   = 1000;
+		$max_page   = (int) apply_filters( 'beruang_csv_export_max_pages', 10000 );
 		$item_count = 0;
 		do {
 			$transactions = $beruang_db::get_transactions(
@@ -308,15 +308,15 @@ if ( $has_export ) {
 							<span class="account-pw-wrap">
 								<input type="password" id="account-password" name="account_password" autocomplete="new-password" placeholder="<?php esc_attr_e( 'Leave blank to keep current password', 'beruang-budget-theme' ); ?>">
 								<button type="button" id="account-pw-toggle" class="account-pw-toggle" aria-label="<?php esc_attr_e( 'Show password', 'beruang-budget-theme' ); ?>" aria-pressed="false">
-									<svg id="account-pw-eye-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-									<svg id="account-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+									<?php icon( 'eye-open', array( 'attrs' => array( 'id' => 'account-pw-eye-open', 'aria-hidden' => 'true' ) ) ); ?>
+									<?php icon( 'eye-closed', array( 'attrs' => array( 'id' => 'account-pw-eye-closed', 'aria-hidden' => 'true', 'style' => 'display:none' ) ) ); ?>
 								</button>
 							</span>
 							<span id="account-password-strength" class="account-password-strength" aria-live="polite"></span>
 						</p>
 
 						<?php wp_nonce_field( 'beruang_account_update', 'beruang_account_nonce' ); ?>
-						<button type="submit" class="account-submit"><?php esc_html_e( 'Save Changes', 'beruang-budget-theme' ); ?></button>
+						<div class="beruang"><button type="submit" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Save Changes', 'beruang-budget-theme' ); ?></button></div>
 					</form>
 
 					<p class="account-logout-wrap">
@@ -397,7 +397,7 @@ if ( $has_export ) {
 						</p>
 
 						<?php wp_nonce_field( 'beruang_budget_settings_update', 'beruang_budget_nonce' ); ?>
-						<button type="submit" class="account-submit"><?php esc_html_e( 'Save Budget Settings', 'beruang-budget-theme' ); ?></button>
+						<div class="beruang"><button type="submit" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Save Budget Settings', 'beruang-budget-theme' ); ?></button></div>
 					</form>
 				</div>
 				</section>
@@ -416,7 +416,7 @@ if ( $has_export ) {
 					<p class="account-section-desc"><?php esc_html_e( 'Download all your transactions as a CSV file.', 'beruang-budget-theme' ); ?></p>
 					<form method="post">
 						<?php wp_nonce_field( 'beruang_user_export_csv', 'beruang_export_csv_nonce' ); ?>
-						<button type="submit" name="beruang_user_export_csv" value="1" class="account-submit"><?php esc_html_e( 'Export Transactions as CSV', 'beruang-budget-theme' ); ?></button>
+						<div class="beruang"><button type="submit" name="beruang_user_export_csv" value="1" class="beruang-btn beruang-btn--primary account-submit"><?php esc_html_e( 'Export Transactions as CSV', 'beruang-budget-theme' ); ?></button></div>
 					</form>
 				</div>
 				</section>

@@ -102,6 +102,12 @@ function settings_sanitize( $input ) {
  * @return array<string, mixed>
  */
 function get_settings() {
+	static $cache = null;
+
+	if ( null !== $cache ) {
+		return $cache;
+	}
+
 	$defaults = array(
 		'drawer_content'    => '',
 		'account_page_id'   => 0,
@@ -111,10 +117,12 @@ function get_settings() {
 	$settings = get_option( BERUANG_BUDGET_THEME_SETTINGS_OPTION, array() );
 
 	if ( ! is_array( $settings ) ) {
-		return $defaults;
+		$cache = $defaults;
+		return $cache;
 	}
 
-	return wp_parse_args( $settings, $defaults );
+	$cache = wp_parse_args( $settings, $defaults );
+	return $cache;
 }
 
 /**

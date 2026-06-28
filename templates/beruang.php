@@ -93,7 +93,7 @@ if ( is_user_logged_in() ) {
 		while ( have_posts() ) :
 			the_post();
 			$content = get_the_content();
-			if ( ! empty( trim( wp_strip_all_tags( $content ) ) ) ) {
+			if ( ! empty( trim( wp_strip_all_tags( $content, true ) ) ) ) {
 				$has_content = true;
 				the_content();
 			}
