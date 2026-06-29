@@ -78,7 +78,7 @@ button {
 
 /* ── Focus ──────────────────────────────────────── */
 :focus-visible {
-	outline: 2px solid var(--bbt-accent);
+	outline: 2px solid var(--bbt-color-btn-bg);
 	outline-offset: 2px;
 }
 
