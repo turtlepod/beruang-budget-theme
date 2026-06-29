@@ -131,7 +131,7 @@ function theme_settings() {
 function settings_render_drawer_field() {
 	$settings = theme_settings();
 	wp_editor(
-		wp_kses_post( $settings['drawer_content'] ),
+		wp_kses_post( is_string( $settings['drawer_content'] ) ? $settings['drawer_content'] : '' ),
 		'beruang_drawer_content',
 		array(
 			'textarea_name' => BERUANG_BUDGET_THEME_SETTINGS_OPTION . '[drawer_content]',

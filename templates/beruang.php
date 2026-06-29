@@ -45,6 +45,8 @@ if ( is_user_logged_in() ) {
 			),
 		)
 	);
+
+	$tabs = is_array( $tabs ) ? array_values( $tabs ) : array();
 }
 ?>
 
