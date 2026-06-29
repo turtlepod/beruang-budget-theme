@@ -97,8 +97,9 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['beruang_account_nonce'] ) ), 'beruang_account_update' ) ) {
 			$errors[] = __( 'Security check failed. Please try again.', 'beruang-budget-theme' );
 		} else {
-			$new_email    = isset( $_POST['account_email'] ) ? sanitize_email( wp_unslash( $_POST['account_email'] ) ) : '';
-			$new_password = isset( $_POST['account_password'] ) ? (string) wp_unslash( $_POST['account_password'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$new_email = isset( $_POST['account_email'] ) ? sanitize_email( wp_unslash( $_POST['account_email'] ) ) : '';
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- intentionally not sanitized; passwords are passed as-is for wp_update_user() to hash.
+			$new_password = isset( $_POST['account_password'] ) ? (string) wp_unslash( $_POST['account_password'] ) : '';
 			$new_locale   = isset( $_POST['account_locale'] ) ? sanitize_text_field( wp_unslash( $_POST['account_locale'] ) ) : '';
 			$userdata     = array( 'ID' => $user_id );
 			$has_changes  = false;
@@ -308,8 +309,29 @@ if ( $has_export ) {
 							<span class="account-pw-wrap">
 								<input type="password" id="account-password" name="account_password" autocomplete="new-password" placeholder="<?php esc_attr_e( 'Leave blank to keep current password', 'beruang-budget-theme' ); ?>">
 								<button type="button" id="account-pw-toggle" class="account-pw-toggle" aria-label="<?php esc_attr_e( 'Show password', 'beruang-budget-theme' ); ?>" aria-pressed="false">
-									<?php icon( 'eye-open', array( 'attrs' => array( 'id' => 'account-pw-eye-open', 'aria-hidden' => 'true' ) ) ); ?>
-									<?php icon( 'eye-closed', array( 'attrs' => array( 'id' => 'account-pw-eye-closed', 'aria-hidden' => 'true', 'style' => 'display:none' ) ) ); ?>
+									<?php
+									icon(
+										'eye-open',
+										array(
+											'attrs' => array(
+												'id' => 'account-pw-eye-open',
+												'aria-hidden' => 'true',
+											),
+										)
+									);
+									?>
+									<?php
+									icon(
+										'eye-closed',
+										array(
+											'attrs' => array(
+												'id'    => 'account-pw-eye-closed',
+												'aria-hidden' => 'true',
+												'style' => 'display:none',
+											),
+										)
+									);
+									?>
 								</button>
 							</span>
 							<span id="account-password-strength" class="account-password-strength" aria-live="polite"></span>
@@ -385,7 +407,7 @@ if ( $has_export ) {
 								<option value="" <?php selected( $bud_decimal_places, '' ); ?>>
 									<?php
 									// translators: %d: site default decimal places count.
-									printf( esc_html__( 'Site default (%d)', 'beruang-budget-theme' ), $global_decimal_places ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+									printf( esc_html__( 'Site default (%d)', 'beruang-budget-theme' ), $global_decimal_places ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- %d forces integer, safe for output
 									?>
 								</option>
 								<option value="0" <?php selected( $bud_decimal_places, '0' ); ?>><?php esc_html_e( 'None (integers only)', 'beruang-budget-theme' ); ?></option>

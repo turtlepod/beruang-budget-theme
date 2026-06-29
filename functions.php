@@ -73,6 +73,7 @@ function login_form_defaults( $defaults ) {
  * @return int
  */
 function auth_cookie_expiration( $length, $user_id, $remember ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+	// Always return max session length — this is an SPA; re-auth is disruptive.
 	return YEAR_IN_SECONDS;
 }
 
@@ -273,7 +274,7 @@ function sanitize_csv_cell( $value ) {
 }
 
 /**
- * Resolve the Beruang DB class name across plugin namespace versions.
+ * Resolve the Beruang DB class name from the companion plugin.
  *
  * @return string Empty when plugin DB class is unavailable.
  */

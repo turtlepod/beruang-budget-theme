@@ -15,33 +15,38 @@ get_header();
 $tabs = array();
 
 if ( is_user_logged_in() ) {
-	$tabs = array(
+	$tabs = apply_filters(
+		'beruang_budget_theme_tabs',
 		array(
-			'id'        => 'form',
-			'label'     => __( 'Form', 'beruang-budget-theme' ),
-			'shortcode' => '[beruang-form]',
-		),
-		array(
-			'id'        => 'list',
-			'label'     => __( 'List', 'beruang-budget-theme' ),
-			'shortcode' => '[beruang-list]',
-		),
-		array(
-			'id'        => 'budget',
-			'label'     => __( 'Budget', 'beruang-budget-theme' ),
-			'shortcode' => '[beruang-budget]',
-		),
-		array(
-			'id'        => 'graph',
-			'label'     => __( 'Graph', 'beruang-budget-theme' ),
-			'shortcode' => '[beruang-graph]',
-		),
-		array(
-			'id'        => 'wallet',
-			'label'     => __( 'Wallet', 'beruang-budget-theme' ),
-			'shortcode' => '[beruang-wallet]',
-		),
+			array(
+				'id'        => 'form',
+				'label'     => __( 'Form', 'beruang-budget-theme' ),
+				'shortcode' => '[beruang-form]',
+			),
+			array(
+				'id'        => 'list',
+				'label'     => __( 'List', 'beruang-budget-theme' ),
+				'shortcode' => '[beruang-list]',
+			),
+			array(
+				'id'        => 'budget',
+				'label'     => __( 'Budget', 'beruang-budget-theme' ),
+				'shortcode' => '[beruang-budget]',
+			),
+			array(
+				'id'        => 'graph',
+				'label'     => __( 'Graph', 'beruang-budget-theme' ),
+				'shortcode' => '[beruang-graph]',
+			),
+			array(
+				'id'        => 'wallet',
+				'label'     => __( 'Wallet', 'beruang-budget-theme' ),
+				'shortcode' => '[beruang-wallet]',
+			),
+		)
 	);
+
+	$tabs = is_array( $tabs ) ? array_values( $tabs ) : array();
 }
 ?>
 

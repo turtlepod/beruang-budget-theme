@@ -1,4 +1,5 @@
 /* Beruang Theme – theme scripts */
+'use strict';
 
 ( function () {
 	// F-11: detect reduced-motion preference once and share across all animation paths.
