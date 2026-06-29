@@ -76,6 +76,17 @@ button {
 	color: inherit;
 }
 
+/* ── Focus ──────────────────────────────────────── */
+:focus-visible {
+	outline: 2px solid var(--bbt-color-btn-bg);
+	outline-offset: 2px;
+}
+
+.site-header :focus-visible,
+.site-drawer :focus-visible {
+	outline-color: var(--bbt-text);
+}
+
 /* ── Site header ──────────────────────────────────── */
 .site-header {
 	position: sticky;
