@@ -207,7 +207,7 @@ if ( $has_export ) {
 				<li>
 					<button
 						type="button"
-						class="beruang-tab<?php echo 0 === $index ? ' is-active' : ''; ?>"
+						class="beruang-tab<?php echo esc_attr( 0 === $index ? ' is-active' : '' ); ?>"
 						id="account-tab-<?php echo esc_attr( $tab['id'] ); ?>"
 						data-tab="<?php echo esc_attr( $tab['id'] ); ?>"
 						role="tab"
