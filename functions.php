@@ -237,7 +237,7 @@ function get_icon( $name, $args = array() ) {
 	$svg = preg_replace( '/<svg/', '<svg class="' . esc_attr( $class ) . '"', $svg );
 
 	foreach ( $args['attrs'] as $key => $value ) {
-		$svg = preg_replace( '/<svg/', '<svg ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"', $svg );
+		$svg = str_replace( '<svg', '<svg ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"', $svg );
 	}
 
 	return $svg;
