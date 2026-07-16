@@ -459,7 +459,14 @@ if ( $has_export ) {
 				$heading            = __( 'Account Settings', 'beruang-budget-theme' );
 				$desc               = __( 'Manage your profile, currency preferences, and export your data. Please log in to continue.', 'beruang-budget-theme' );
 				$login_url          = wp_login_url( get_permalink() );
+				// Honour redirect_to from beruang page links so user returns to the app.
 				$login_redirect_url = get_permalink();
+				if ( ! empty( $_GET['redirect_to'] ) ) {
+					$login_redirect_url = wp_validate_redirect(
+						esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ),
+						get_permalink()
+					);
+				}
 				$show_login_form    = true;
 				include get_template_directory() . '/templates/partials/login-prompt.php';
 			endif;
