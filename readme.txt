@@ -1,7 +1,7 @@
 === Beruang Budget Theme ===
 Contributors: turtlepod
 Requires at least: 6.0
-Tested up to: 6.8
+Tested up to: 7.0
 Requires PHP: 8.2
 Stable tag: 0.2.0
 License: GPLv3 or later
@@ -24,6 +24,7 @@ Beruang Budget Theme is a mobile-first theme built for the Beruang Budget applic
 = 0.2.0 =
 * Updated `[beruang_install_button]` to `[beruang-install-button]` in header to match plugin rename.
 * Fixed PHPCS alignment warnings in `account.php` and `beruang.php` templates.
+* Restructure code.
 * Replaced short license notice with full GPLv3 text.
 * Added AGENTS.md with `npm version` workflow.
 
