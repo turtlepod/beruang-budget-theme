@@ -78,6 +78,22 @@ if ( ! function_exists( 'get_template_directory' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_template_directory_uri' ) ) {
+	function get_template_directory_uri() {
+		return 'https://beruang.test/wp-content/themes/beruang-budget-theme';
+	}
+}
+
+if ( ! function_exists( 'wp_get_theme' ) ) {
+	function wp_get_theme() {
+		return new class {
+			public function get( $header ) {
+				return '0.2.0';
+			}
+		};
+	}
+}
+
 // ---------------------------------------------------------------------------
 // Load theme source files under test.
 // ---------------------------------------------------------------------------
