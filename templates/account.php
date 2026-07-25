@@ -456,9 +456,9 @@ if ( $has_export ) {
 			if ( $has_content ) :
 				the_content();
 			else :
-				$heading            = __( 'Account Settings', 'beruang-budget-theme' );
-				$desc               = __( 'Manage your profile, currency preferences, and export your data. Please log in to continue.', 'beruang-budget-theme' );
-				$login_url          = wp_login_url( get_permalink() );
+				$heading   = __( 'Account Settings', 'beruang-budget-theme' );
+				$desc      = __( 'Manage your profile, currency preferences, and export your data. Please log in to continue.', 'beruang-budget-theme' );
+				$login_url = wp_login_url( get_permalink() );
 				// Honour redirect_to from beruang page links so user returns to the app.
 				$login_redirect_url = get_permalink();
 				if ( ! empty( $_GET['redirect_to'] ) ) {
@@ -467,7 +467,7 @@ if ( $has_export ) {
 						get_permalink()
 					);
 				}
-				$show_login_form    = true;
+				$show_login_form = true;
 				include get_template_directory() . '/templates/partials/login-prompt.php';
 			endif;
 		endwhile;
