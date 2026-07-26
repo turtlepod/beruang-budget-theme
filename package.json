@@ -27,8 +27,8 @@
     "make-pot": "wp i18n make-pot . languages/beruang-budget-theme.pot --domain=beruang-budget-theme",
     "make-mo": "wp i18n make-mo languages languages",
     "clean-dist": "rm -rf ./dist",
-    "zip": "npm run build && composer run test && pkg=$(node -p \"require('./package.json').name\") && version=$(node -p \"require('./package.json').version\") && theme_dir=$(basename \"$PWD\") && cd .. && zip -r $pkg.$version.zip \"$theme_dir\" -x '*/.?*' -x '*node_modules*' -x '*/vendor/*' -x '*.zip' && echo 'Created '$pkg.$version.zip",
-    "postversion": "sed -i \"s/^Version: .*/Version: $npm_package_version/\" style.css && sed -i \"s/^Stable tag: .*/Stable tag: $npm_package_version/\" readme.txt"
+    "set-version": "node scripts/set-version.mjs",
+    "zip": "npm run build && composer run test && pkg=$(node -p \"require('./package.json').name\") && version=$(node -p \"require('./package.json').version\") && theme_dir=$(basename \"$PWD\") && cd .. && zip -r $pkg.$version.zip \"$theme_dir\" -x '*/.?*' -x '*node_modules*' -x '*/vendor/*' -x '*.zip' && echo 'Created '$pkg.$version.zip"
   },
   "10up-toolkit": {
     "entry": {
