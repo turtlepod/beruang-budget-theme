@@ -14,7 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'after_setup_theme', __NAMESPACE__ . '\\setup' );
 add_action( 'init', __NAMESPACE__ . '\\load_textdomain' );
 add_filter( 'show_admin_bar', __NAMESPACE__ . '\\show_admin_bar' );
-add_filter( 'login_form_defaults', __NAMESPACE__ . '\\login_form_defaults' );
 add_filter( 'auth_cookie_expiration', __NAMESPACE__ . '\\auth_cookie_expiration', 10, 3 );
 
 /**
@@ -46,17 +45,6 @@ function show_admin_bar( $show ) {
 	}
 
 	return ! is_frontend_admin_bar_disabled();
-}
-
-/**
- * Remove the "Remember Me" checkbox from wp_login_form output.
- *
- * @param array $defaults Login form defaults.
- * @return array
- */
-function login_form_defaults( $defaults ) {
-	$defaults['remember'] = false;
-	return $defaults;
 }
 
 /**
