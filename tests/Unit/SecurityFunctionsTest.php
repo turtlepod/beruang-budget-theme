@@ -17,14 +17,6 @@ use function BeruangBudgetTheme\settings_sanitize;
  */
 class SecurityFunctionsTest extends TestCase {
 
-	public function setUp(): void {
-		parent::setUp();
-	}
-
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 	// ── sanitize_csv_cell() ──────────────────────────────────────────────────
 
 	public function test_sanitize_csv_cell_returns_empty_string_for_empty_value(): void {

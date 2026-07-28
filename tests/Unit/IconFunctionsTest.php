@@ -15,14 +15,6 @@ use function BeruangBudgetTheme\get_icon;
  */
 class IconFunctionsTest extends TestCase {
 
-	public function setUp(): void {
-		parent::setUp();
-	}
-
-	public function tearDown(): void {
-		parent::tearDown();
-	}
-
 	public function test_get_icons_returns_array_with_required_icons() {
 		$icons = get_icons();
 		$this->assertIsArray( $icons );
