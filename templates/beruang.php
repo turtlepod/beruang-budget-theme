@@ -112,12 +112,12 @@ if ( is_user_logged_in() ) {
 		endwhile;
 
 		if ( ! $has_content ) :
-				$heading            = __( 'Beruang Budget', 'beruang-budget-theme' );
-				$desc               = __( 'Track your money, transactions, and budgets. Please log in to get started.', 'beruang-budget-theme' );
-				$login_url          = wp_login_url( get_permalink() );
-				$login_redirect_url = get_permalink();
-				include get_template_directory() . '/templates/partials/login-prompt.php';
-			endif;
+			$heading            = __( 'Beruang Budget', 'beruang-budget-theme' );
+			$desc               = __( 'Track your money, transactions, and budgets. Please log in to get started.', 'beruang-budget-theme' );
+			$login_url          = wp_login_url( get_permalink() );
+			$login_redirect_url = get_permalink();
+			include get_template_directory() . '/templates/partials/login-prompt.php';
+		endif;
 		?>
 	<?php endif; ?>
 </main>
