@@ -149,12 +149,11 @@ function settings_render_account_field() {
 	$field_name = BERUANG_BUDGET_THEME_SETTINGS_OPTION . '[account_page_id]';
 	$none_label = __( 'Select a page', 'beruang-budget-theme' );
 
-	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 	$dropdown = wp_dropdown_pages(
 		array(
-			'name'              => $field_name,
+			'name'              => $field_name, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			'id'                => 'beruang-account-page-id',
-			'show_option_none'  => $none_label,
+			'show_option_none'  => $none_label, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			'option_none_value' => '0',
 			'selected'          => absint( $settings['account_page_id'] ),
 			'echo'              => 0,
@@ -162,9 +161,9 @@ function settings_render_account_field() {
 	);
 
 	if ( is_string( $dropdown ) ) {
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo $dropdown;
 	}
-	// phpcs:enable
 }
 
 /**
