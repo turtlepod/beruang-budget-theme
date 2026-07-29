@@ -53,9 +53,12 @@ function get_icon( $name, $args = array() ) {
 	$class = trim( 'beruang-budget-theme-icon beruang-budget-theme-icon-' . $name . ' ' . $args['class'] );
 
 	if ( ! empty( $args['size'] ) ) {
-		$size = esc_attr( $args['size'] );
-		$svg  = preg_replace( '/width="[^"]+"/', 'width="' . $size . '"', $svg );
-		$svg  = preg_replace( '/height="[^"]+"/', 'height="' . $size . '"', $svg );
+		$size_numeric = absint( $args['size'] );
+		if ( $size_numeric > 0 ) {
+			$size = (string) $size_numeric;
+			$svg  = preg_replace( '/width="\d+"/', 'width="' . $size . '"', $svg );
+			$svg  = preg_replace( '/height="\d+"/', 'height="' . $size . '"', $svg );
+		}
 	}
 
 	$svg = preg_replace( '/<svg/', '<svg class="' . esc_attr( $class ) . '"', $svg );
