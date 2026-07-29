@@ -61,6 +61,12 @@ function get_icon( $name, $args = array() ) {
 	$svg = preg_replace( '/<svg/', '<svg class="' . esc_attr( $class ) . '"', $svg );
 
 	foreach ( $args['attrs'] as $key => $value ) {
+		// Skip keys containing unsafe characters to prevent attribute injection.
+		// esc_attr() does not encode spaces, so "class onclick" would split into
+		// two attributes. Only allow standard HTML attribute name characters.
+		if ( ! preg_match( '/^[a-zA-Z][a-zA-Z0-9_-]*$/', $key ) ) {
+			continue;
+		}
 		$svg = str_replace( '<svg', '<svg ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"', $svg );
 	}
 
