@@ -24,7 +24,12 @@ function sanitize_csv_cell( $value ) {
 		return '';
 	}
 
-	if ( preg_match( '/^[=+\-@]/', $text ) ) {
+	if ( preg_match( '/^[=+@]/', $text ) ) {
+		return "'" . $text;
+	}
+
+	// Prefix leading minus unless it's a pure negative number (digits + optional decimal).
+	if ( preg_match( '/^-/', $text ) && ! preg_match( '/^-[0-9]+(\.[0-9]+)?$/', $text ) ) {
 		return "'" . $text;
 	}
 
