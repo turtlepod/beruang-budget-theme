@@ -27,6 +27,10 @@ const targets = [
 		file: 'readme.txt',
 		replacements: [[/^(Stable tag:\s*).*$/m, `$1${version}`]],
 	},
+	{
+		file: 'functions.php',
+		replacements: [[/^(define\( 'BERUANG_THEME_VERSION', ')[^']*(.+)$/m, `$1${version}$2`]],
+	},
 ];
 
 for (const { file, replacements } of targets) {

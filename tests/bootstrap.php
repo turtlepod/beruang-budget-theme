@@ -84,16 +84,6 @@ if ( ! function_exists( 'get_template_directory_uri' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wp_get_theme' ) ) {
-	function wp_get_theme() {
-		return new class {
-			public function get( $header ) {
-				return '0.2.0';
-			}
-		};
-	}
-}
-
 // ---------------------------------------------------------------------------
 // Load theme source files under test.
 // ---------------------------------------------------------------------------
