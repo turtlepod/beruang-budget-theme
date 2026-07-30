@@ -144,7 +144,11 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 				if ( is_wp_error( $result ) ) {
 					$errors[] = $result->get_error_message();
 				} else {
-					wp_safe_redirect( add_query_arg( 'updated', '1', get_permalink() ) . '#profile' );
+					$permalink = get_permalink();
+					if ( ! $permalink ) {
+						$permalink = home_url( '/' );
+					}
+					wp_safe_redirect( add_query_arg( 'updated', '1', $permalink ) . '#profile' );
 					exit;
 				}
 			} elseif ( ! $has_changes && empty( $errors ) ) {
@@ -172,7 +176,11 @@ if ( is_user_logged_in() && 'POST' === $request_method ) {
 			update_user_meta( $user_id, 'beruang_user_thousands_sep', $bud_save_thousands_sep );
 			update_user_meta( $user_id, 'beruang_user_decimal_places', $bud_save_dec_places );
 
-			wp_safe_redirect( add_query_arg( 'updated', '1', get_permalink() ) . '#budget' );
+			$permalink = get_permalink();
+			if ( ! $permalink ) {
+				$permalink = home_url( '/' );
+			}
+			wp_safe_redirect( add_query_arg( 'updated', '1', $permalink ) . '#budget' );
 			exit;
 		}
 	}
