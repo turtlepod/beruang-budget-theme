@@ -468,7 +468,7 @@ if ( $has_export ) {
 					);
 				}
 				$show_login_form = true;
-				include get_template_directory() . '/templates/partials/login-prompt.php';
+				include get_theme_file_path( 'templates/partials/login-prompt.php' );
 			endif;
 		endwhile;
 		?>

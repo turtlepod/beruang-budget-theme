@@ -116,7 +116,7 @@ if ( is_user_logged_in() ) {
 				$desc               = __( 'Track your money, transactions, and budgets. Please log in to get started.', 'beruang-budget-theme' );
 				$login_url          = wp_login_url( get_permalink() );
 				$login_redirect_url = get_permalink();
-				include get_template_directory() . '/templates/partials/login-prompt.php';
+				include get_theme_file_path( 'templates/partials/login-prompt.php' );
 			endif;
 		?>
 	<?php endif; ?>
