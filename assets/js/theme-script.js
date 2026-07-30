@@ -169,6 +169,12 @@
 				if ( active ) updateContentHeight( active.dataset.tab, true );
 			} );
 			panels.forEach( ( p ) => ro.observe( p ) );
+
+			// Store observer on the container so it can be disconnected if tab
+			// groups are ever dynamically added/removed (e.g., SPA navigation).
+			if ( swipeContainer ) {
+				swipeContainer._resizeObserver = ro;
+			}
 		}
 
 		function activateTab( tabId, shouldFocus = false ) {
