@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Useful constants.
-define( 'BERUANG_THEME_VERSION', wp_get_theme()->get( 'Version' ) );
+define( 'BERUANG_THEME_VERSION', '0.2.0' );
 define( 'BERUANG_THEME_PATH', get_template_directory() . '/' );
 define( 'BERUANG_THEME_URL', get_template_directory_uri() . '/' );
 define( 'BERUANG_THEME_INC', BERUANG_THEME_PATH . 'includes/' );
